@@ -1,5 +1,11 @@
 # 验证记录
 
+## v2.2.7 管理器热修复
+
+[咖啡伴侣兼容检查](coffee-companion-v2.2.7.json)记录本次管理器专项测试，两种安装顺序的运行情况见[咖啡伴侣实测](coffee-runtime-v2.2.7.json)。[小更新包测试](package-updater-tests-v2.2.7.json)覆盖 v2.2.1 至 v2.2.6 六个来源版本，共 58 项断言。
+
+[上版发行清单](history-v2.2.6/ReleaseManifest.json)固定了所有游戏基线、运行插件和 447 张立绘的哈希。[Steam build 26844506 的实机记录](runtime-build26844506/compatibility-runtime.json)来自 v2.2.6，验证范围见该报告。
+
 ## v2.2.4 小更新包
 
 这是独立的离线管理器重建工具，不改动已发布的完整 ZIP、运行插件或图片。[小包验收](small-update-v2.2.4.json)绑定发行 ZIP、更新清单、生成脚本和构建源码；从 v2.2.1、v2.2.2、v2.2.3 三份真实完整目录生成的 1196 个文件，都与正式 v2.2.4 原字节一致，原目录保持不变。

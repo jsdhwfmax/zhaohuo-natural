@@ -6,12 +6,12 @@
 
 免费分享，代码开源。立绘使用 GPT-image 辅助绘制，是非官方玩家模组。
 
-**v2.2.6 适配 Steam 版《活侠传》1.0.6001.2（build `26844506`）。** 如果 v2.2.5 在游戏更新后提示版本不受支持，可以用下面的小包升级，原来下载的立绘还能接着用。
+**v2.2.7 适配 Steam 版《活侠传》1.0.6001.2（build `26844506`）。** 这版修复了装上咖啡伴侣后，管理器不认加载器的问题。原来的 447 张图不用重下。[和咖啡伴侣一起用](docs/release-notes-v2.2.7.md)
 
 | 你手头有什么 | 下载哪个 | 解压后怎么做 |
 | --- | --- | --- |
-| 保留着 v2.2.1 至 v2.2.5 的完整管理器文件夹 | [v2.2.6 小更新包](https://github.com/jsdhwfmax/zhaohuo-natural/releases/download/v2.2.6/ZhaoHuoPortraitManager-v2.2.6-small-update.zip) | 双击 `双击更新管理器.cmd`，选旧管理器文件夹。新版会建在旁边，原有立绘可以复用。 |
-| 首次安装、旧素材已删，或管理器早于 v2.2.1 | [v2.2.6 完整安装包](https://github.com/jsdhwfmax/zhaohuo-natural/releases/download/v2.2.6/ZhaoHuoPortraitManager-v2.2.6-win-x64.zip) | 完整解压到游戏目录外，例如桌面的「活侠传美化」文件夹，双击 `打开美化管理器.cmd`。 |
+| 保留着 v2.2.1 至 v2.2.6 的完整管理器文件夹 | [v2.2.7 小更新包](https://github.com/jsdhwfmax/zhaohuo-natural/releases/download/v2.2.7/ZhaoHuoPortraitManager-v2.2.7-small-update.zip) | 双击 `双击更新管理器.cmd`，选旧管理器文件夹。新版会建在旁边，原有立绘可以复用。 |
+| 首次安装、旧素材已删，或管理器早于 v2.2.1 | [v2.2.7 完整安装包](https://github.com/jsdhwfmax/zhaohuo-natural/releases/download/v2.2.7/ZhaoHuoPortraitManager-v2.2.7-win-x64.zip) | 完整解压到游戏目录外，例如桌面的「活侠传美化」文件夹，双击 `打开美化管理器.cmd`。 |
 
 保存进度并退出游戏，在新版管理器里点“浏览文件夹”，选择含 `Mortal.exe` 的文件夹。先点“仅检查”，通过后再点“应用当前角色”。典型路径和界面操作见[安装教程](docs/形象管理器安装指南.md)，旧用户可直接看[小包更新步骤](docs/小包更新.md)。
 
@@ -93,7 +93,9 @@
 - 单独手部、指定背影/剪影，以及虞小梅两张含赵活的合绘保留原画。1.0.6.03 为虞小梅新增的 `doubt` 表情也保留原画。NPC 社交小头像、战斗小人、剧情 CG 和未纳入的独立造型不在替换范围内。
 - 游戏更新后，退出游戏并运行管理器的“仅检查”。**符合已有完整资源与代码核验规则的小更新可直接继续使用**；检查到关键逻辑、依赖或资源变化时会停止，需要新版适配。检查不联网，不是每次启动游戏自动检查，也不会自动下载或修补未来版本。
 
-在 Steam build `26844506` 上，七位角色各选一套外观，实机检查了 150 张替换图和七人的原画回退。恢复测试前的角色选择后，从 Steam 正常启动并观察了 90.4 秒。这轮测试没有读取剧情存档。[实机测试记录](verification/runtime-build26844506/compatibility-runtime.json)
+本次用咖啡伴侣 v3.8.3 源码构建版做了两轮实机测试。先装任意一方，赵活自然版的 47 张立绘和两处头像都能正常替换。未测试剧情中的随时存读档。[共存测试记录](verification/coffee-runtime-v2.2.7.json)
+
+此前 v2.2.6 在 Steam build `26844506` 上，七位角色各选一套外观，实机检查了 150 张替换图和七人的原画回退。恢复测试前的角色选择后，从 Steam 正常启动并观察了 90.4 秒。这轮测试没有读取剧情存档。[实机测试记录](verification/runtime-build26844506/compatibility-runtime.json)
 
 v2.2.4 在 build `26237817` 上测试了七位角色各一款外观（共 150 张替换图），也测试了七角色全原画。恢复原选择后，从 Steam 正常启动并观察了 91.6 秒。该轮未加载剧情存档。v2.2.5 继续使用这套立绘、布局和运行插件 v2.1.0。[游戏适配记录](docs/build26237817适配说明.md)
 

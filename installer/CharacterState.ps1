@@ -36,7 +36,7 @@ function Get-ZHSelectionText([object[]]$Characters) {
     })
     [ordered]@{SchemaVersion=2;Characters=$items}|ConvertTo-Json -Depth 5
 }
-function Assert-ZHInstalledFiles([object]$Paths,[object]$Manifest) {
+function Assert-ZHInstalledFiles([object]$Paths,[object]$Manifest,[bool]$Coffee=$false,[string]$Mirror) {
     if($Manifest.Status-ne 'installed'){throw '安装事务尚未完成，请先使用恢复入口。'}
     $records=@(Get-ZHOwnedRecords $Manifest);$seen=@{};$backup=Get-ZHChild $Paths.State $Manifest.BackupRelativePath
     foreach($record in $records){
@@ -46,8 +46,9 @@ function Assert-ZHInstalledFiles([object]$Paths,[object]$Manifest) {
             Assert-ZHManagedTarget $record.RelativePath
             if($record.InstalledPresent-isnot [bool] -or [string]$record.CharacterId-cne [string](Get-ZHRecordCharacter $record.RelativePath)){throw '文件存在状态或所属角色无效。'}
         }
+        if($Coffee -and (Test-ZHFrameworkFile $record.RelativePath)){continue}
         $present=if($record.PSObject.Properties['InstalledPresent']){$record.InstalledPresent}else{$true}
-        $file=Get-ZHChild $Paths.Game $record.RelativePath
+        $file=if($Mirror){Get-ZHMirrorFile $Mirror $record.RelativePath}else{Get-ZHChild $Paths.Game $record.RelativePath}
         if($present){if($record.Stage-ne 'applied' -or-not(Test-Path -LiteralPath $file -PathType Leaf) -or (Get-ZHHash $file)-ne $record.InstalledSha256){throw ('受管文件被修改或缺失：'+$record.RelativePath)}}
         elseif(Test-Path -LiteralPath $file){throw ('已停用的受管路径出现新文件，请先保留并处理：'+$record.RelativePath)}
     }
@@ -63,7 +64,9 @@ function Assert-ZHInstalledFiles([object]$Paths,[object]$Manifest) {
 }
 function ConvertTo-ZHCharacterState([object]$Paths,[object]$Manifest,[object]$Catalog) {
     if($Manifest.SchemaVersion-notin @(3,4)){throw '早期私人安装记录未纳入自动迁移，请先使用原包或当前卸载入口恢复；不要删除备份。'}
-    $records=@(Assert-ZHInstalledFiles $Paths $Manifest)
+    $coffee=Test-ZHCoffee $Paths.Game
+    $mirror=if($coffee){Find-ZHCoffeeMirror $Paths $Manifest}
+    $records=@(Assert-ZHInstalledFiles $Paths $Manifest $coffee $mirror)
     if($Manifest.SchemaVersion-eq 3){
         if(($Manifest.PSObject.Properties['AdoptedUntrackedPayload'] -and $Manifest.AdoptedUntrackedPayload) -or @($records|Where-Object{$_.Category-eq 'Plugin' -and $_.WasPresent}).Count){throw '此安装来自手工文件接管，不能自动多角色升级；请先卸载并归档原文件。'}
         $plugin=@($records|Where-Object Category -eq 'Plugin')
@@ -109,7 +112,8 @@ function ConvertTo-ZHCharacterState([object]$Paths,[object]$Manifest,[object]$Ca
         if(@($records|Where-Object{$_.CharacterId -and $_.CharacterId-notin $expectedIds}).Count){throw '安装记录协议与受管角色文件不一致。'}
         $configRelative=$script:PluginRelative+'\characters.json'
         if(@($records|Where-Object{$_.RelativePath-eq $configRelative -and $_.InstalledPresent}).Count-ne 1){throw '多角色安装缺少受管选择配置。'}
-        $config=Get-Content -LiteralPath (Get-ZHChild $Paths.Game $configRelative) -Raw -Encoding UTF8|ConvertFrom-Json
+        $configPath=if($mirror){Get-ZHMirrorFile $mirror $configRelative}else{Get-ZHChild $Paths.Game $configRelative}
+        $config=Get-Content -LiteralPath $configPath -Raw -Encoding UTF8|ConvertFrom-Json
         if($config.SchemaVersion-ne $result.RuntimeProtocol -or @($config.Characters).Count-ne @($expectedIds).Count){throw '运行时角色开关无效。'};$configIds=@{}
         foreach($entry in $config.Characters){
             if($entry.Id-notin $expectedIds -or $configIds.ContainsKey($entry.Id) -or $entry.Enabled-isnot [bool]){throw '运行时角色开关未知或重复。'};$configIds[$entry.Id]=$true
@@ -120,6 +124,10 @@ function ConvertTo-ZHCharacterState([object]$Paths,[object]$Manifest,[object]$Ca
     if($result.RuntimeProtocol-eq 1){
         foreach($id in $script:CharacterIds){if($id-notin $script:LegacyCharacterIds){$result.Characters+=@([pscustomobject]@{Id=$id;SelectedVariantId='original';InstalledPayload=$null})}}
         $result.RuntimeProtocol=2
+    }
+    if($coffee){
+        Set-ZHProperty $result 'Environment' 'CoffeeCompanion'
+        $result.OwnedFiles=@($result.OwnedFiles|Where-Object{-not (Test-ZHFrameworkFile $_.RelativePath)})
     }
     return $result
 }
@@ -145,6 +153,7 @@ function Get-PortraitManagerState {
             if($manifest.Status-ne 'installed'){$result.Status='RecoveryRequired';throw '安装事务尚未完成，请先恢复。'}
             $result.Status='Modified';$state=ConvertTo-ZHCharacterState $paths $manifest $catalog
             $result.Status='Installed';$result.RequiresMigration=($manifest.SchemaVersion-eq 3 -or $manifest.RuntimeProtocol-ne $catalog.RuntimeProtocol);$result.CanApply=$catalog.PackageReady;$result.Message='已核验各角色当前外观。'
+            if(-not (Test-Path -LiteralPath $paths.Plugin)){$result.Message='美化被咖啡伴侣停用，已核对备份。点击「应用当前角色」恢复原有选择。'}
         }
     }catch{$result.Message=$_.Exception.Message;$result.CanApply=$false}
     $result.Characters=@(foreach($definition in $catalog.Characters){

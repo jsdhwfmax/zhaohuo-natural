@@ -10,38 +10,31 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "2.2.6"
-PREVIOUS = "2.2.5"
+VERSION = "2.2.7"
+PREVIOUS = "2.2.6"
 BUILD = "26844506"
 NAME = f"ZhaoHuoPortraitManager-v{VERSION}-win-x64"
 BASE = f"verification/history-v{PREVIOUS}/ReleaseManifest.json"
-BASE_SHA256 = "C96B52724DAE34577878B3AB4A9113C38D3795F0303215E294FB467868BD4F1F"
-STEAM_TEST = "tests/Test-SteamDiscovery.ps1"
-STEAM_REPORT = f"verification/steam-discovery-tests-build{BUILD}.json"
+BASE_SHA256 = "2ACDC2E8CB8146AEEBB715874C1F5F6C822266008669791B5021F70A80B221B1"
 UPDATE_REPORT = f"verification/package-updater-tests-v{VERSION}.json"
-MODULE = "installer/ZhaoHuoInstaller.psm1"
-PROBE = "installer/CompatibilityProbe.ps1"
-GAME_BASELINE = f"installer/compatibility-baseline-{BUILD}.json"
-PROBE_REPORT = f"verification/compatibility-probe-tests-build{BUILD}.json"
-ROUTE_REPORT = f"verification/build{BUILD}-validation-tests.json"
-RESOURCE_DIR = f"verification/game-resources-build{BUILD}"
-RUNTIME_REPORT = f"verification/runtime-build{BUILD}/compatibility-runtime.json"
-RUNTIME_EVIDENCE = {f"verification/runtime-build{BUILD}/{name}.json" for name in (
-    "all-on", "all-original", "normal-startup", "preservation",
-)}
+COFFEE_REPORT = f"verification/coffee-companion-v{VERSION}.json"
+COFFEE_RUNTIME = f"verification/coffee-runtime-v{VERSION}.json"
+COFFEE_TEST = "tests/Test-CoffeeCompanion.ps1"
+COFFEE_MODULE = "installer/CoffeeCompanion.ps1"
+INSTALLER_CHANGES = {
+    "installer/ZhaoHuoInstaller.psm1", "installer/CharacterManager.ps1",
+    "installer/CharacterState.ps1", "installer/CharacterTransactions.ps1",
+}
 VERSION_FILES = ("VariantCatalog.json", "installer/CharacterCatalog.ps1")
 CHANGED = {
     "CHANGELOG.md", "README.md", "docs/小包更新.md", "docs/形象管理器安装指南.md",
-    "docs/角色管理器常见问题.md", "docs/安装与卸载.md", "verification/README.md",
+    "docs/角色管理器常见问题.md", "verification/README.md",
     "scripts/Build-Release.ps1", "scripts/build-manager-hotfix.py", "scripts/CharacterReleaseRules.ps1",
-    "scripts/Generate-CompatibilityBaseline.ps1",
     "updates/Update-Manager.ps1", "updates/先看这里.txt", "updates/tests/Test-UpdateManager.ps1",
-    "tests/Test-CompatibilityProbe.ps1", MODULE, PROBE, *VERSION_FILES,
+    *INSTALLER_CHANGES, *VERSION_FILES,
 }
 ADDED = {
-    BASE, STEAM_REPORT, UPDATE_REPORT, GAME_BASELINE, PROBE_REPORT, ROUTE_REPORT, RUNTIME_REPORT, *RUNTIME_EVIDENCE,
-    f"docs/release-notes-v{VERSION}.md", f"tests/Test-Build{BUILD}Validation.ps1",
-    f"{RESOURCE_DIR}/api-surface.json", f"{RESOURCE_DIR}/resource-graph.json", f"{RESOURCE_DIR}/avatar-resources.json",
+    BASE, UPDATE_REPORT, COFFEE_REPORT, COFFEE_RUNTIME, COFFEE_TEST, COFFEE_MODULE, f"docs/release-notes-v{VERSION}.md",
 }
 
 
@@ -92,7 +85,7 @@ def package_bytes(name, original):
     if name in VERSION_FILES:
         old = frozen_bytes(name, data.replace(VERSION.encode(), PREVIOUS.encode()), original[name])
         return old.replace(PREVIOUS.encode(), VERSION.encode())
-    if name.startswith("verification/") or name == GAME_BASELINE:
+    if name.startswith("verification/") and name.endswith(".json"):
         return data
     lf = data.replace(b"\r\n", b"\n")
     return lf.replace(b"\n", b"\r\n") if Path(name).suffix.lower() in {".ps1", ".psm1", ".cmd"} else lf
@@ -111,78 +104,31 @@ def build(output, check_only):
         if data.count(VERSION.encode()) != 1:
             raise ValueError(f"Unexpected version metadata: {name}")
         frozen_bytes(name, data.replace(VERSION.encode(), PREVIOUS.encode()), original[name])
-    steam = checked_report(STEAM_REPORT, {MODULE, STEAM_TEST}, "TestsPassed")
-    updater = checked_report(UPDATE_REPORT, {"updates/Update-Manager.ps1", "updates/tests/Test-UpdateManager.ps1", "updates/双击更新管理器.cmd"}, "AssertionCount")
-    if digest(source_bytes(MODULE)) == original[MODULE] or updater["AssertionCount"] < 53 or steam["TestsPassed"] < 24:
-        raise ValueError("Missing installer change or incomplete updater regression coverage.")
-    probe = checked_report(PROBE_REPORT, {PROBE, MODULE, GAME_BASELINE, "tests/Test-CompatibilityProbe.ps1"}, "TestCount")
-    route = checked_report(ROUTE_REPORT, {MODULE, f"tests/Test-Build{BUILD}Validation.ps1"}, "TestCount")
-    captured = json.loads(source_bytes(GAME_BASELINE))
-    version = captured["CapturedGameVersion"]
-    if (captured["BaselineBuildIds"] != [BUILD] or captured["CapturedFromBuildId"] != BUILD
-            or version != "release_1.0.6001.2" or captured["GameMemberReferenceCount"] != 23
-            or len(captured["FixedFiles"]) != 395 or len(captured["CoreSurface"]["Methods"]) != 151
-            or len(captured["CoreSurface"]["Types"]) != 35):
-        raise ValueError("The new baseline does not describe the target build.")
-    static_reports = {}
-    inspected = {}
-    for filename in ("api-surface.json", "resource-graph.json", "avatar-resources.json"):
-        path = f"{RESOURCE_DIR}/{filename}"
-        record = json.loads(source_bytes(path))
-        if record["Passed"] is not True or str(record["SourceBuildId"]) != BUILD:
-            raise ValueError(f"The static report did not verify build {BUILD}: {path}")
-        inspected[filename] = record
-        static_reports[filename] = {"Path": path, "SHA256": digest(source_bytes(path))}
-    api = inspected["api-surface.json"]
-    graph = inspected["resource-graph.json"]
-    avatars = inspected["avatar-resources.json"]
-    if (api["SourceGameVersion"] != version or graph["SourceGameVersion"] != version
-            or api["GameMemberReferenceCount"] != 23 or api["AllGameReferencesResolve"] is not True
-            or api["ManagedAssemblyNamesUnchanged"] is not True):
-        raise ValueError("The target build, game references or managed assembly names failed verification.")
-    review = api["ReviewedCoreSurfaceDelta"]
-    expected = {"Passed": True, "ExistingMethodsUnchanged": 146, "AddedPropertyGetterCount": 4,
-                "CompilerGeneratedEmptyLambdaRenamed": True, "OtherTypeLayoutsUnchanged": 34,
-                "CurrentMethodCount": 151, "CurrentTypeCount": 35}
-    if any(review[key] != value for key, value in expected.items()):
-        raise ValueError("The reviewed Core API delta differs from this build's audit.")
-    closure = {row["Category"]: (row["Unchanged"], row["PreviousCount"], row["CurrentCount"])
-               for row in api["StoryPortraitClosure"]["Closure"]}
-    if closure != {"Methods": (True, 60, 60), "Types": (True, 14, 14)}:
-        raise ValueError("The audited Story portrait controller closure changed.")
-    if (graph["CharacterCount"] != 7 or graph["RecordCount"] != 48 or graph["BundleCount"] != 11
-            or graph["ExistingAllowedMappingsAndSpriteBytesPreserved"] is not True
-            or graph["AllPortraitBundlesByteIdentical"] is not True or avatars["ScriptDefinitionUnchanged"] is not True
-            or avatars["PreviousComponentCount"] != len(avatars["CurrentComponents"]) or not avatars["CurrentComponents"]):
-        raise ValueError("The portrait resources and avatar evidence do not match this release.")
-    fingerprints = api["FingerprintSet"]
-    if (set(fingerprints) != set(baseline["KnownGameFingerprintGroups"][-1]["Hashes"])
-            or any(len(h) != 64 or any(c not in '0123456789ABCDEF' for c in h) for h in fingerprints.values())):
-        raise ValueError("Incomplete game fingerprint group.")
-    runtime = json.loads(source_bytes(RUNTIME_REPORT))
-    if runtime["Passed"] is not True or runtime["ActualGameRun"] is not True or str(runtime["GameBuildId"]) != BUILD or runtime["PackageVersion"] != VERSION:
-        raise ValueError("The runtime validation report does not match this release.")
-    if runtime["GameVersion"] != version or runtime["CatalogSha256"].upper() != digest(package_bytes("VariantCatalog.json", original)):
-        raise ValueError("The runtime validation report tested different game or catalog bytes.")
-    plugin_hash = baseline["SharedPluginFiles"][0]["Sha256"]
-    if (runtime["PluginSha256"] != plugin_hash or api["PluginSha256"] != plugin_hash
-            or len(runtime["Characters"]) != 7 or any(row["Passed"] is not True for row in runtime["Characters"])
-            or runtime["Preservation"]["Passed"] is not True or runtime["NormalSteamStartup"]["Passed"] is not True):
-        raise ValueError("The runtime report does not cover all characters, normal startup and preservation.")
-    evidence = {row["Path"]: row["Sha256"] for row in runtime["EvidenceFiles"]}
-    if set(evidence) != RUNTIME_EVIDENCE or any(digest(source_bytes(path)) != ref for path, ref in evidence.items()):
-        raise ValueError("The runtime evidence files differ from the signed-off report.")
-    if str(json.loads(source_bytes(ROUTE_REPORT))["GameBuildId"]) != BUILD or route["TestCount"] < 17:
-        raise ValueError("The installer routing tests do not cover all previously verified builds and the new build.")
-    groups = baseline["KnownGameFingerprintGroups"] + [{"BuildId": BUILD, "GameVersion": version, "Hashes": fingerprints}]
-    compat = dict(baseline["CompatibilityCheck"])
-    compat.update({"ProbeSHA256": digest(package_bytes(PROBE, original)), "Baselines": compat["Baselines"] + [
-        {"Path": GAME_BASELINE, "Sha256": digest(source_bytes(GAME_BASELINE)), "BuildIds": [BUILD]},
-    ]})
-    checked_baselines = json.loads(source_bytes(PROBE_REPORT))["Baselines"]
-    if (probe["TestCount"] < 38 or [{k: item[k] for k in ("Path", "Sha256", "BuildIds")} for item in checked_baselines]
-            != compat["Baselines"]):
-        raise ValueError("The offline compatibility tests did not verify these exact six baselines.")
+    updater = checked_report(UPDATE_REPORT, {
+        "updates/Update-Manager.ps1", "updates/tests/Test-UpdateManager.ps1", "updates/双击更新管理器.cmd",
+    }, "AssertionCount")
+    coffee = checked_report(COFFEE_REPORT, INSTALLER_CHANGES | {COFFEE_MODULE, COFFEE_TEST}, "TestCount")
+    runtime_bytes = source_bytes(COFFEE_RUNTIME)
+    if json.loads(runtime_bytes)["Passed"] is not True:
+        raise ValueError("Coffee Companion runtime verification did not pass.")
+    coffee_runtime = {"Path": COFFEE_RUNTIME, "SHA256": digest(runtime_bytes)}
+    if updater["AssertionCount"] < 58:
+        raise ValueError("Incomplete regression coverage for the six supported upgrade sources.")
+
+    # All game fingerprints, fixed resources, runtime DLLs and earlier evidence are
+    # locked by the previous manifest. Only its installer and package metadata change.
+    groups = baseline["KnownGameFingerprintGroups"]
+    compat = baseline["CompatibilityCheck"]
+    if groups[-1]["BuildId"] != BUILD or compat["Baselines"][-1]["BuildIds"] != [BUILD]:
+        raise ValueError("Unexpected game compatibility baseline.")
+    previous_runtime = baseline["Validation"]["GameRuntime"]
+    runtime = json.loads(source_bytes(previous_runtime["Path"]))
+    if (previous_runtime["SHA256"] != original[previous_runtime["Path"]]
+            or runtime["PackageVersion"] != PREVIOUS or str(runtime["GameBuildId"]) != BUILD
+            or runtime["CatalogSha256"] != baseline["Catalog"]["SHA256"]
+            or runtime["PluginSha256"] != baseline["SharedPluginFiles"][0]["Sha256"]
+            or runtime["Passed"] is not True or runtime["ActualGameRun"] is not True):
+        raise ValueError("The historical runtime report does not match its original package.")
     paths = sorted(set(original) | ADDED)
     archive = output / (NAME + ".zip")
     if not check_only:
@@ -209,11 +155,13 @@ def build(output, check_only):
             manifest.update({
                 "Version": VERSION, "Catalog": {"Path": "VariantCatalog.json", "SHA256": digest(package_bytes("VariantCatalog.json", original))},
                 "KnownGameFingerprintGroups": groups, "CompatibilityCheck": compat,
-                "Validation": {"SteamDiscovery": steam, "OfflineUpdater": updater, "OfflineProbe": probe,
-                               "BuildRouting": route, "GameResources": static_reports,
-                               "GameRuntime": {"Path": RUNTIME_REPORT, "SHA256": digest(source_bytes(RUNTIME_REPORT))}},
-                "HistoricalValidation": {"Version": PREVIOUS, "Manifest": BASE, "SHA256": BASE_SHA256,
-                                         "Scope": "Unchanged portrait art, layouts, runtime plugin and previous build fingerprints."},
+                "Validation": {"OfflineUpdater": updater, "CoffeeCompanion": coffee, "CoffeeRuntime": coffee_runtime},
+                "HistoricalValidation": {
+                    "Version": PREVIOUS, "Manifest": BASE, "SHA256": BASE_SHA256,
+                    "GameRuntime": previous_runtime,
+                    "Scope": "Steam game testing was performed on v2.2.6. The game fingerprints, portrait art, "
+                             "layouts and runtime plugin are unchanged. See CoffeeRuntime for the v2.2.7 tests.",
+                },
                 "Files": entries,
             })
             manifest_bytes = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode()

@@ -1,6 +1,6 @@
 {
   "SchemaVersion": 2,
-  "PackageVersion": "2.2.6",
+  "PackageVersion": "2.2.7",
   "RuntimeProtocol": 2,
   "PackageReady": true,
   "DefaultCharacterId": "player",

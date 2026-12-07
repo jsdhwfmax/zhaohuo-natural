@@ -320,6 +320,7 @@ function Get-ZHEnvironment([string]$GamePath, [object[]]$Dependencies) {
     $config = Get-ZHChild $GamePath 'doorstop_config.ini'
     $loader = Get-ZHChild $GamePath 'winhttp.dll'
     foreach ($path in @($core, $config, $loader)) { Assert-ZHNoLink $path }
+    if (Test-ZHCoffee $GamePath) { return 'CoffeeCompanion' }
     if ((Test-Path -LiteralPath $loader) -and -not (Test-Path -LiteralPath $loader -PathType Leaf)) { throw 'winhttp.dll 被同名目录占用。' }
     if (Test-Path -LiteralPath $loader -PathType Leaf) {
         if ((Get-ZHHash $loader) -notin $script:KnownLoaderHashes) { throw '检测到未知 winhttp.dll 引导器。它可能属于其他模组或图形工具，安装器不会覆盖它。请先自行确认并处理冲突。' }
@@ -394,6 +395,7 @@ function Assert-ZHRecord([object]$Record, [object]$Paths, [string]$BackupRoot) {
 function Get-ZhaoHuoInstallPlan {
     [CmdletBinding()]
     param([Parameter(Mandatory=$true)][string]$GamePath, [Parameter(Mandatory=$true)][string]$PackageRoot, [string]$VariantId)
+    if (Test-ZHCoffeeMarker (Get-ZHCanonical $GamePath)) { throw '检测到咖啡伴侣，请用多角色管理器的「应用当前角色」，旧版单人入口不能覆盖共用运行库。' }
     $package = Get-ZHCanonical $PackageRoot
     $variant = Read-ZHVariant $package $VariantId
     $validation = Get-ZHGameValidation -GamePath $GamePath -PackageRoot $package
@@ -589,6 +591,11 @@ function Invoke-ZHUninstallCore {
     $backupRoot = Get-ZHChild $paths.State $manifest.BackupRelativePath
     Assert-ZHNoLink $backupRoot
     $records = @(Get-ZHOwnedRecords $manifest)
+    # Even if a third-party install is incomplete, never remove its loader.
+    if (Test-ZHCoffeeMarker $paths.Game) {
+        $records = @($records | Where-Object { -not (Test-ZHFrameworkFile $_.RelativePath) })
+        Write-ZHLog $Log '已保留咖啡伴侣和共用运行库。'
+    }
     $seen = @{}
     foreach ($record in $records) {
         Assert-ZHRecord $record $paths $backupRoot
@@ -730,6 +737,7 @@ function Get-ZhaoHuoSteamCandidates {
 . (Join-Path $PSScriptRoot 'VariantSupport.ps1')
 . (Join-Path $PSScriptRoot 'AppearanceManager.ps1')
 . (Join-Path $PSScriptRoot 'CharacterCatalog.ps1')
+. (Join-Path $PSScriptRoot 'CoffeeCompanion.ps1')
 . (Join-Path $PSScriptRoot 'CharacterState.ps1')
 . (Join-Path $PSScriptRoot 'CharacterTransactions.ps1')
 . (Join-Path $PSScriptRoot 'CharacterManager.ps1')

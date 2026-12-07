@@ -21,11 +21,12 @@ function Get-PortraitApplyPlan {
     $validation=Get-ZHGameValidation $paths.Game $root
     $dependencies=@(Read-ZHDependencies $root);$environment=Get-ZHEnvironment $paths.Game $dependencies
     $manifest=Read-ZHState $paths;$manifestHash=$null
-    $actions=@();$legacyActions=@()
+    $actions=@();$legacyActions=@();$mirror=$null
     if($manifest){
         if(-not(Test-Path -LiteralPath (Get-ZHChild $paths.Game 'doorstop_config.ini') -PathType Leaf)){throw '已安装环境缺少 doorstop_config.ini，请先卸载并恢复后重新安装。'}
         $manifestHash=Get-ZHHash $paths.Manifest
         $after=ConvertTo-ZHCharacterState $paths $manifest $catalog
+        if($environment -eq 'CoffeeCompanion'){$mirror=Find-ZHCoffeeMirror $paths $manifest}
     }else{
         if(Test-Path -LiteralPath $paths.Plugin){throw '检测到未登记的本包目录。为保护手工文件，不能自动覆盖；请先把该目录完整备份到游戏目录外，再重试。'}
         if(Test-Path -LiteralPath $paths.Disabled){throw '旧插件停用路径已存在，但没有本包记录。请保留文件并先处理冲突。'}
@@ -79,7 +80,7 @@ function Get-PortraitApplyPlan {
         }
         $selected.InstalledPayload=[pscustomobject]@{VariantId=$VariantId;AssetFingerprint=$variant.AssetFingerprint}
     }
-    if(-not $manifest){
+    if(-not $manifest -and $environment -ne 'CoffeeCompanion'){
         if($environment-eq 'CleanGame'){
             foreach($entry in $dependencies){$actions+=New-ZHCharacterAction $entry.RelativePath $entry.Source $entry.Sha256 'Runtime' $null}
         }elseif(-not(Test-Path -LiteralPath (Get-ZHChild $paths.Game 'doorstop_config.ini'))){
@@ -92,6 +93,18 @@ function Get-PortraitApplyPlan {
     }
     $text=Get-ZHSelectionText $after.Characters
     $actions+=[pscustomobject]@{RelativePath=($script:PluginRelative+'\characters.json');Source=$null;Content=$text;Sha256=(Get-ZHTextHash $text);NewPresent=$true;Category='Selection';CharacterId=$null}
+    if($mirror){
+        # Restore only registered files. Keep the disabled copy and never copy
+        # untracked content (or an old selection over a new one).
+        $planned=@{};foreach($item in $actions){$planned[$item.RelativePath]=$true}
+        foreach($r in $after.OwnedFiles){
+            if(-not $r.InstalledPresent){continue}
+            if(-not $planned.ContainsKey($r.RelativePath)){
+                $actions+=New-ZHCharacterAction $r.RelativePath (Get-ZHMirrorFile $mirror $r.RelativePath) $r.InstalledSha256 $r.Category $r.CharacterId
+            }
+            $r.InstalledPresent=$false
+        }
+    }
     $changes=@();$records=@($after.OwnedFiles);$seen=@{}
     foreach($action in $actions){
         Assert-ZHManagedTarget $action.RelativePath
@@ -122,8 +135,9 @@ function Get-PortraitApplyPlan {
         while($directory -and $directory-ne $paths.Game){if(-not(Test-Path -LiteralPath $directory)){$created[$directory.Substring($paths.Game.Length+1)]=$true};$directory=[IO.Path]::GetDirectoryName($directory)}
     }
     $after.CreatedDirectories=@($created.Keys)
+    $handoff=($manifest -and $environment -eq 'CoffeeCompanion' -and @($manifest.OwnedFiles|Where-Object{Test-ZHFrameworkFile $_.RelativePath}).Count -gt 0)
     $migration=($null-ne $manifest -and ($manifest.SchemaVersion-eq 3 -or $manifest.RuntimeProtocol-ne $catalog.RuntimeProtocol))
-    [pscustomobject]@{Paths=$paths;Catalog=$catalog;Manifest=$manifest;ManifestSha256=$manifestHash;BeforeCharacters=@($beforeCharacters);After=$after;Actions=@($legacyActions)+@($changes);Validation=$validation;Environment=$environment;CharacterId=$CharacterId;VariantId=$VariantId;RequiresMigration=$migration;NoOp=($manifest-and-not $migration-and $changes.Count-eq 0)}
+    [pscustomobject]@{Paths=$paths;Catalog=$catalog;Manifest=$manifest;ManifestSha256=$manifestHash;BeforeCharacters=@($beforeCharacters);After=$after;Actions=@($legacyActions)+@($changes);Validation=$validation;Environment=$environment;CharacterId=$CharacterId;VariantId=$VariantId;RequiresMigration=$migration;NoOp=($manifest-and-not $handoff-and-not $migration-and $changes.Count-eq 0)}
 }
 function Set-PortraitAppearance {
     [CmdletBinding()]
@@ -137,6 +151,7 @@ function Set-PortraitAppearance {
             if($CheckOnly){return [pscustomobject]@{Status='RecoveryRequired';CharacterId=$CharacterId;VariantId=$VariantId;RequiresMigration=$false;ChangedFiles=0}}
         }
         $plan=Get-PortraitApplyPlan -GamePath $GamePath -PackageRoot $PackageRoot -CharacterId $CharacterId -VariantId $VariantId
+        if($plan.Environment -eq 'CoffeeCompanion'){Write-ZHLog $Log '已识别咖啡伴侣，共用现有加载器和运行库，不覆盖其文件。'}
         $status=if($CheckOnly){'Checked'}elseif($plan.NoOp){'NoOp'}else{'Applied'}
         if($CheckOnly){Write-ZHLog $Log ('检查通过；角色 '+$CharacterId+'，外观 '+$VariantId+'，待修改 '+$plan.Actions.Count+' 个文件。未写入游戏。')}
         elseif($plan.NoOp){Write-ZHLog $Log '当前角色已是所选外观，文件核验通过，无需重复覆盖。'}

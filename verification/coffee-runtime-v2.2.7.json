@@ -1,0 +1,62 @@
+{
+  "Passed": true,
+  "ManagerVersion": "2.2.7",
+  "SteamBuildId": "26844506",
+  "Date": "2026-12-07",
+  "Source": "https://github.com/kevinnie2003/LOMAssistant/tree/v3.8.3",
+  "CoffeeSourceCommit": "807bb40a32d803f2c0a3b4bef40ab3f5862cfeb9",
+  "Fixture": "Local source build of Coffee 3.8.3 with official BepInEx Unity Mono x64 be.789+6cea286, upstream Chinese-path Patch.cs, Newtonsoft.Json 13.0.3 net45. Neither the upstream installer nor its packaged ZIP was run.",
+  "Scope": "Isolated game copy, Steam running, batch mode with actual game UI fixtures. No story, save or load simulation. First hidden non-batch launch stalled at Addressables and was stopped. Both batch launches completed normally.",
+  "PreviousVersionRejectedNewLoader": true,
+  "ExternalFixtureFilesPreserved": 30,
+  "ExistingSaveFilesCompared": 32,
+  "SaveFileChanges": 0,
+  "Runs": [
+    {
+      "Order": "v2.2.6 natural -> Coffee -> v2.2.7 reapply",
+      "GameProcessExitCode": 0,
+      "SteamInitialized": true,
+      "GameErrorCount": 0,
+      "AnytimeSavePatchLoaded": true,
+      "Diagnostic": {
+        "Game": "release_1.0.6001.2",
+        "Unity": "2020.3.49f1",
+        "Resources": "50",
+        "Replaced": "47",
+        "OriginalFallback": "3",
+        "NormalSetupPath": "true",
+        "AsyncAndSync": "true",
+        "UiSpriteMatch": "true",
+        "RepeatLoadCache": "true",
+        "NonProtagonistUnchanged": "true",
+        "AvatarPanelBranches": "2",
+        "AvatarPanelReplaced": "2",
+        "Scope": "isolated real StoryCharacterController and PlayerAvatarPanel fixtures, actual Addressables, game-created UI Images; no story/save simulation"
+      },
+      "DiagnosticSHA256": "DF984C7D87765B0E78CDEA34AA253721F8D542D35EBA575ED2E6E0B679AFEF23"
+    },
+    {
+      "Order": "Coffee retained after manager uninstall -> v2.2.7 natural",
+      "GameProcessExitCode": 0,
+      "SteamInitialized": true,
+      "GameErrorCount": 0,
+      "AnytimeSavePatchLoaded": true,
+      "Diagnostic": {
+        "Game": "release_1.0.6001.2",
+        "Unity": "2020.3.49f1",
+        "Resources": "50",
+        "Replaced": "47",
+        "OriginalFallback": "3",
+        "NormalSetupPath": "true",
+        "AsyncAndSync": "true",
+        "UiSpriteMatch": "true",
+        "RepeatLoadCache": "true",
+        "NonProtagonistUnchanged": "true",
+        "AvatarPanelBranches": "2",
+        "AvatarPanelReplaced": "2",
+        "Scope": "isolated real StoryCharacterController and PlayerAvatarPanel fixtures, actual Addressables, game-created UI Images; no story/save simulation"
+      },
+      "DiagnosticSHA256": "DF984C7D87765B0E78CDEA34AA253721F8D542D35EBA575ED2E6E0B679AFEF23"
+    }
+  ]
+}
