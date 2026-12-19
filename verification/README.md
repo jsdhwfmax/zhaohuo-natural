@@ -1,5 +1,11 @@
 # 验证记录
 
+## v2.2.8 · Steam 版 1.0.6001.5
+
+[游戏版本检查](build27412509-validation-tests.json)和[兼容检测](compatibility-probe-tests-build27412509.json)覆盖 build 27412509。[实机测试](runtime-build27412509/compatibility-runtime.json)记录了七位角色的测试结果和范围。
+
+[小更新包测试](package-updater-tests-v2.2.8.json)覆盖 v2.2.1 到 v2.2.7 的七个来源版本，共 63 项检查。[上版发行清单](history-v2.2.7/ReleaseManifest.json)用于核对未改动的文件。[咖啡伴侣兼容检查](coffee-companion-v2.2.8.json)记录了本次管理器测试。
+
 ## v2.2.7 管理器热修复
 
 [咖啡伴侣兼容检查](coffee-companion-v2.2.7.json)记录本次管理器专项测试，两种安装顺序的运行情况见[咖啡伴侣实测](coffee-runtime-v2.2.7.json)。[小更新包测试](package-updater-tests-v2.2.7.json)覆盖 v2.2.1 至 v2.2.6 六个来源版本，共 58 项断言。

@@ -36,6 +36,7 @@ function Read-ZHCharacterTransaction([object]$Paths) {
     }
     $seen=@{}
     $mirror=$null
+    $restoringFramework=($before -and $after.Environment -eq 'CleanGame' -and @($journal.Files|Where-Object{$_.RelativePath -eq 'winhttp.dll' -and -not $_.OldPresent -and $_.NewSha256 -eq $script:LoaderHash}).Count -eq 1)
     if(@($journal.Files).Count-gt 512){throw '恢复记录文件数超出允许范围。'}
     foreach($file in @($journal.Files)){
         Assert-ZHTransactionTarget $file.RelativePath
@@ -56,7 +57,11 @@ function Read-ZHCharacterTransaction([object]$Paths) {
             if($prior.Count-gt 1){throw '事务来源文件记录重复。'}
             if($prior.Count){
                 $wasPresent=if($prior[0].PSObject.Properties['InstalledPresent']){$prior[0].InstalledPresent}else{$true}
-                if($wasPresent -and -not $file.OldPresent -and $file.RelativePath -like ($script:PluginRelative+'\*') -and $after.Environment -eq 'CoffeeCompanion'){
+                if($wasPresent -and -not $file.OldPresent -and $file.RelativePath -like ($script:PluginRelative+'\*') -and ($after.Environment -eq 'CoffeeCompanion' -or $restoringFramework)){
+                    if(-not $mirror){$mirror=Find-ZHCoffeeMirror $Paths $before -Recovery}
+                    $wasPresent=$false
+                }
+                if($wasPresent -and -not $file.OldPresent -and $restoringFramework -and (Test-ZHFrameworkFile $file.RelativePath)){
                     if(-not $mirror){$mirror=Find-ZHCoffeeMirror $Paths $before -Recovery}
                     $wasPresent=$false
                 }
@@ -90,7 +95,7 @@ function Restore-ZHCharacterTransaction([object]$Paths,[switch]$CheckOnly,[scrip
     # Only empty directories introduced by this transaction can be removed.
     $beforeDirs=@();if($pending.Before){$beforeDirs=@($pending.Before.CreatedDirectories)}
     foreach($relative in @($pending.After.CreatedDirectories|Sort-Object Length -Descending)){
-        if($relative-in $beforeDirs -and -not ($pending.After.Environment -eq 'CoffeeCompanion' -and $relative.StartsWith($script:PluginRelative,[StringComparison]::OrdinalIgnoreCase) -and @($pending.Journal.Files|Where-Object{$_.RelativePath -eq ($script:PluginRelative+'\ZhaoHuoNatural.dll') -and -not $_.OldPresent}).Count)){continue}
+        if($relative-in $beforeDirs -and -not ($pending.After.Environment -in @('CoffeeCompanion','CleanGame') -and $relative.StartsWith($script:PluginRelative,[StringComparison]::OrdinalIgnoreCase) -and @($pending.Journal.Files|Where-Object{$_.RelativePath -eq ($script:PluginRelative+'\ZhaoHuoNatural.dll') -and -not $_.OldPresent}).Count)){continue}
         if($relative-notin @('BepInEx','BepInEx\core','BepInEx\plugins',$script:PluginRelative)-and-not $relative.StartsWith($script:PluginRelative+'\',[StringComparison]::OrdinalIgnoreCase)){throw '事务目录清单无效。'}
         $directory=Get-ZHChild $Paths.Game $relative;Assert-ZHNoLink $directory
         if((Test-Path -LiteralPath $directory -PathType Container)-and @(Get-ChildItem -LiteralPath $directory -Force).Count-eq 0){Remove-Item -LiteralPath $directory -Force}
@@ -105,8 +110,10 @@ function Invoke-ZHCharacterTransaction([object]$Plan,[scriptblock]$Log) {
     if($coffee -ne ($Plan.Environment -eq 'CoffeeCompanion')){throw '检查后咖啡伴侣环境已更改，请重新检查。'}
     if($Plan.Manifest){
         if((Get-ZHHash $paths.Manifest)-ne $Plan.ManifestSha256){throw '检查后安装记录改变，已停止。'}
-        $mirror=if($coffee){Find-ZHCoffeeMirror $paths $Plan.Manifest}
-        $null=Assert-ZHInstalledFiles $paths $Plan.Manifest $coffee $mirror
+        $detached=Test-ZHDetachedRuntime $paths $Plan.Manifest
+        if($detached -ne ($Plan.Environment -eq 'CleanGame')){throw '检查后运行库发生变化，请重新检查。'}
+        $mirror=if($coffee -or $detached){Find-ZHCoffeeMirror $paths $Plan.Manifest}
+        $null=Assert-ZHInstalledFiles $paths $Plan.Manifest ($coffee -or $detached) $mirror
     }elseif((Test-Path -LiteralPath $paths.Manifest)-or(Test-Path -LiteralPath $paths.Plugin)){throw '检查后出现另一份安装记录或未登记插件目录，已停止。'}
     $after=$Plan.After;$first=Get-ZHChild $paths.State $after.BackupRelativePath
     $txn=(Get-Date -Format 'yyyyMMdd-HHmmss')+'-'+[Guid]::NewGuid().ToString('N').Substring(0,8)

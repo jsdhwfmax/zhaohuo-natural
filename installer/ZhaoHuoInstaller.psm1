@@ -67,6 +67,15 @@ $script:SupportedGameBuilds = @(
             'Mortal.Story.dll' = '2FC8F7381D17C2C5DAFEA63F667044C91CD1C5B8AAC6F287FBB24359B1D67F50'
             'Fungus.dll' = 'BCB6D47EB31DEDC5D23D0DA281E0835AF0F939F30B64A39AAE7D5F6DAB96CAD2'
         }
+    },
+    [pscustomobject]@{
+        BuildId = '27412509'
+        Hashes = [ordered]@{
+            'Assembly-CSharp.dll' = '8A14A5D689B25D4EB09279CB85CBFA8092D33BDD86B22A4364E8CD8DED1B3CF3'
+            'Mortal.Core.dll' = '3890E3F9C7678DADBC5D0564D9FC39C518F77D0580D66FC4C90797BB8C5C50EE'
+            'Mortal.Story.dll' = '43AC768AE5350B46A135437610AAE94898F9B3398EA7013C718DB39E46DF0F56'
+            'Fungus.dll' = 'BCB6D47EB31DEDC5D23D0DA281E0835AF0F939F30B64A39AAE7D5F6DAB96CAD2'
+        }
     }
 )
 $script:LoaderHash = 'D3B62F4C9C3E2196EF82603C52D6B98C043A0D6C125C081FD33D7CA3798B41B8'
@@ -395,7 +404,7 @@ function Assert-ZHRecord([object]$Record, [object]$Paths, [string]$BackupRoot) {
 function Get-ZhaoHuoInstallPlan {
     [CmdletBinding()]
     param([Parameter(Mandatory=$true)][string]$GamePath, [Parameter(Mandatory=$true)][string]$PackageRoot, [string]$VariantId)
-    if (Test-ZHCoffeeMarker (Get-ZHCanonical $GamePath)) { throw '检测到咖啡伴侣，请用多角色管理器的「应用当前角色」，旧版单人入口不能覆盖共用运行库。' }
+    if ((Test-ZHCoffeeMarker (Get-ZHCanonical $GamePath)) -or (Test-ZHRetainedLoader (Get-ZHCanonical $GamePath))) { throw '检测到咖啡伴侣，请用多角色管理器的「应用当前角色」，旧版单人入口不能覆盖共用运行库。' }
     $package = Get-ZHCanonical $PackageRoot
     $variant = Read-ZHVariant $package $VariantId
     $validation = Get-ZHGameValidation -GamePath $GamePath -PackageRoot $package
@@ -592,7 +601,7 @@ function Invoke-ZHUninstallCore {
     Assert-ZHNoLink $backupRoot
     $records = @(Get-ZHOwnedRecords $manifest)
     # Even if a third-party install is incomplete, never remove its loader.
-    if (Test-ZHCoffeeMarker $paths.Game) {
+    if ((Test-ZHCoffeeMarker $paths.Game) -or (Test-ZHRetainedLoader $paths.Game)) {
         $records = @($records | Where-Object { -not (Test-ZHFrameworkFile $_.RelativePath) })
         Write-ZHLog $Log '已保留咖啡伴侣和共用运行库。'
     }

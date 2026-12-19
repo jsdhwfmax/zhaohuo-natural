@@ -1,0 +1,559 @@
+{
+  "SchemaVersion": 1,
+  "SourceBuildId": "27412509",
+  "ComparisonBuildId": "26844506",
+  "ActualGameRun": false,
+  "GameDirectoryModified": false,
+  "GameAssembliesExecuted": false,
+  "TrustedCecilSha256": "7AE470288FFF4A402899C254D0A76CEFEF55877F5C54F96E83C797CC5BB6E2F6",
+  "PluginSha256": "AEEE02AC56DCDCB1E683D6356AC28FE19E61AF861D5663ACFFD1B83984F06957",
+  "CoreSurface": [
+    {
+      "Category": "Methods",
+      "PreviousCount": 151,
+      "CurrentCount": 151,
+      "Unchanged": false,
+      "Changes": [
+        {
+          "Name": "System.Void Mortal.Core.CommonPanel::Show(System.Boolean,System.Boolean)",
+          "PreviousSha256": "002B52808FE7C7E4A9E69744D08DE9747BA705B44C4CE305C36C532F90A2FFFA",
+          "CurrentSha256": "578E9C5CBD0934C3005C90456FFFA3117CC83D7A79EA71A45D4549A4C2BBBE76"
+        }
+      ]
+    },
+    {
+      "Category": "Types",
+      "PreviousCount": 35,
+      "CurrentCount": 35,
+      "Unchanged": false,
+      "Changes": [
+        {
+          "Name": "Mortal.Core.CommonPanel",
+          "PreviousSha256": "CC79D652906556A65408EFF1FB6A11E38509932A426170F853CA04371CAACF04",
+          "CurrentSha256": "3CAAE2A254F3E4976D099BF8C81DE465C120F3FD7A987933802FBCE2E08FD193"
+        }
+      ]
+    }
+  ],
+  "GameMemberReferenceCount": 23,
+  "GameMemberReferences": [
+    {
+      "Name": "System.String Mortal.Core.StoryCharacterData::get_Id()",
+      "Resolved": true
+    },
+    {
+      "Name": "Mortal.Core.StoryCharacterData Mortal.Story.StoryCharacterController::Data",
+      "Resolved": true
+    },
+    {
+      "Name": "Mortal.Core.StoryCharaterImageItem[] Mortal.Core.StoryCharacterData::get_PortraitResourceList()",
+      "Resolved": true
+    },
+    {
+      "Name": "System.Collections.Generic.List`1<UnityEngine.Sprite> Fungus.Character::get_Portraits()",
+      "Resolved": true
+    },
+    {
+      "Name": "Fungus.PortraitState Fungus.Character::get_State()",
+      "Resolved": true
+    },
+    {
+      "Name": "System.Collections.Generic.List`1<UnityEngine.UI.Image> Fungus.PortraitState::allPortraits",
+      "Resolved": true
+    },
+    {
+      "Name": "UnityEngine.Sprite Fungus.Character::get_ProfileSprite()",
+      "Resolved": true
+    },
+    {
+      "Name": "System.Void Fungus.Character::set_ProfileSprite(UnityEngine.Sprite)",
+      "Resolved": true
+    },
+    {
+      "Name": "Mortal.Core.RelationshipStatType Mortal.Core.RelationshipStat::get_Type()",
+      "Resolved": true
+    },
+    {
+      "Name": "OBB.Framework.Data.StoryMappingItem Mortal.Core.StoryCharaterImageItem::get_Mapping()",
+      "Resolved": true
+    },
+    {
+      "Name": "System.String OBB.Framework.Data.StoryMappingItem::Value",
+      "Resolved": true
+    },
+    {
+      "Name": "System.String Mortal.Core.StoryCharaterImageItem::get_AddressKey()",
+      "Resolved": true
+    },
+    {
+      "Name": "System.String OBB.Framework.Data.StoryMappingItem::Key",
+      "Resolved": true
+    },
+    {
+      "Name": "System.Void Mortal.Core.StoryCharaterImageItem::.ctor()",
+      "Resolved": true
+    },
+    {
+      "Name": "UnityEngine.RectTransform Fungus.PortraitState::holder",
+      "Resolved": true
+    },
+    {
+      "Name": "Mortal.Core.LocalizationManager Mortal.Core.LocalizationManager::get_Instance()",
+      "Resolved": true
+    },
+    {
+      "Name": "System.Collections.IEnumerator Mortal.Story.StoryCharacterController::Setup(Mortal.Core.StoryCharacterData)",
+      "Resolved": true
+    },
+    {
+      "Name": "System.Void Mortal.Story.StoryCharacterController::LoadPortraitSync(System.String)",
+      "Resolved": true
+    },
+    {
+      "Name": "System.Collections.IEnumerator Mortal.Story.StoryCharacterController::LoadPortrait(System.String)",
+      "Resolved": true
+    },
+    {
+      "Name": "System.String Mortal.Story.StoryCharacterController::GetPortraitName(System.String)",
+      "Resolved": true
+    },
+    {
+      "Name": "UnityEngine.Sprite Fungus.Character::GetPortrait(System.String)",
+      "Resolved": true
+    },
+    {
+      "Name": "System.Void Mortal.Core.PlayerTalentData::Setup(System.Int32)",
+      "Resolved": true
+    },
+    {
+      "Name": "System.Collections.IEnumerator Mortal.Story.StoryCharacterController::LoadPortraitAssetByAddressable(Mortal.Core.StoryCharaterImageItem[])",
+      "Resolved": true
+    }
+  ],
+  "AllGameReferencesResolve": true,
+  "ManagedAssemblyNamesUnchanged": true,
+  "GuardedInventoryAdded": [
+    "Mortal_Data/StreamingAssets/aa/StandaloneWindows64/combat_02_assets_all_89ea85e8a6e63004dc1e276f5ef787e2.bundle",
+    "Mortal_Data/StreamingAssets/aa/StandaloneWindows64/combat_assets_all_60428e510d8c026d1f9b520a087ec18f.bundle",
+    "Mortal_Data/StreamingAssets/aa/StandaloneWindows64/picture_02_assets_all_96a1a50480584ee347f60124a0ff2c3c.bundle",
+    "Mortal_Data/StreamingAssets/aa/StandaloneWindows64/picture_assets_all_ebe7ebe2b4ac1c3b487f05c8d5d5392f.bundle"
+  ],
+  "GuardedInventoryRemoved": [
+    "Mortal_Data/StreamingAssets/aa/StandaloneWindows64/combat_02_assets_all_055cafeda9eeddf30e038af14a243c6f.bundle",
+    "Mortal_Data/StreamingAssets/aa/StandaloneWindows64/combat_assets_all_357a1bc388c7a5b28f9d0bbaae1f0920.bundle",
+    "Mortal_Data/StreamingAssets/aa/StandaloneWindows64/picture_02_assets_all_2528bf6d0057b975c78ed2fba6b541ba.bundle",
+    "Mortal_Data/StreamingAssets/aa/StandaloneWindows64/picture_assets_all_b3d1a6f0e9d7d9df41e76ce75acff0c7.bundle"
+  ],
+  "VersionMetadataNormalizedUnchanged": false,
+  "FingerprintSet": {
+    "Assembly-CSharp.dll": "8A14A5D689B25D4EB09279CB85CBFA8092D33BDD86B22A4364E8CD8DED1B3CF3",
+    "Mortal.Core.dll": "3890E3F9C7678DADBC5D0564D9FC39C518F77D0580D66FC4C90797BB8C5C50EE",
+    "Mortal.Story.dll": "43AC768AE5350B46A135437610AAE94898F9B3398EA7013C718DB39E46DF0F56",
+    "Fungus.dll": "BCB6D47EB31DEDC5D23D0DA281E0835AF0F939F30B64A39AAE7D5F6DAB96CAD2"
+  },
+  "Limitations": [
+    "Static metadata/IL surface only. Unchanged portrait surface is not whole-game or third-party-mod compatibility. No game process was launched.",
+    "Version metadata, nonportrait assets and compiled code have changed. The new baseline pins the full current snapshot."
+  ],
+  "Passed": true,
+  "SourceGameVersion": "release_1.0.6001.5",
+  "StoryPortraitClosure": {
+    "SourceBuildId": "27412509",
+    "ComparisonBuildId": "26844506",
+    "ActualGameRun": false,
+    "GameAssembliesExecuted": false,
+    "Seed": "Mortal.Story.StoryCharacterController",
+    "Closure": [
+      {
+        "Category": "Methods",
+        "PreviousCount": 60,
+        "CurrentCount": 60,
+        "Unchanged": true,
+        "Changes": []
+      },
+      {
+        "Category": "Types",
+        "PreviousCount": 14,
+        "CurrentCount": 14,
+        "Unchanged": true,
+        "Changes": []
+      }
+    ],
+    "Scope": "All methods and generated nested state machines of the actual portrait controller, plus its internal transitive method/field/static initializer dependencies. External Fungus/OBB/Addressables/ResourceManager compared separately."
+  },
+  "DependencyImplementationComparison": {
+    "SchemaVersion": 1,
+    "ActualGameRun": false,
+    "GameAssembliesExecuted": false,
+    "GameDirectoryModified": false,
+    "SourceBuildId": "27412509",
+    "ComparisonBuildId": "26844506",
+    "BaselineSha256": "A67634DCC137BC3326C13D8E787957373B1D666E83A871A061B2BEE932AB26CD",
+    "Assemblies": [
+      {
+        "Assembly": "Mortal.Story.dll",
+        "PriorBytesVerifiedAgainstBaseline": true,
+        "PreviousSha256": "2FC8F7381D17C2C5DAFEA63F667044C91CD1C5B8AAC6F287FBB24359B1D67F50",
+        "CurrentSha256": "43AC768AE5350B46A135437610AAE94898F9B3398EA7013C718DB39E46DF0F56",
+        "Comparison": [
+          {
+            "Category": "Methods",
+            "PreviousCount": 935,
+            "CurrentCount": 935,
+            "Unchanged": false,
+            "Changes": [
+              {
+                "Name": "System.Void Mortal.Story.LuaManager::ChangeScene(System.String,System.String,System.String)",
+                "PreviousSha256": "536364CFBE8557376C9987302383FA6DE91AF2B25E2D4B698E56452395AB815E",
+                "CurrentSha256": "596773EF5A002F4A21674DF332D8444B7396A785915766ACB56B105019058DF5"
+              },
+              {
+                "Name": "System.Void Mortal.Story.PositionMenuDialog::UpdateOptions()",
+                "PreviousSha256": "8E1E12647DAF99553E76C384B300DF4B9723AC053693B9330C6855DE1FF96853",
+                "CurrentSha256": "C128CB1AAA7FA35D82058948672E75D6176FE725C9520252B027C75E22FBCA79"
+              },
+              {
+                "Name": "System.Void Mortal.Story.StoryManager::InteractableMenuDialogButton(System.Boolean)",
+                "PreviousSha256": "1EA5644F2E1CF402AE64FBC40B6DFAC50D82EC5094D955C149C042966546E20F",
+                "CurrentSha256": "82CCAE9C4337D60A388EF3957451E0A55B2CDB5824395C0E6E4E0D5189FE29BA"
+              },
+              {
+                "Name": "System.Void Mortal.Story.StoryManager::SkipActionCanceled(UnityEngine.InputSystem.InputAction/CallbackContext)",
+                "PreviousSha256": "EE221F6B1A371F1B5B74F7CC3D3AF5D58A2BF99B430516518F962366D80C39B7",
+                "CurrentSha256": "B6BEAB69EE70002753F81A0DA269523091C8B717295A042C699EF7405B0D355E"
+              }
+            ]
+          },
+          {
+            "Category": "Types",
+            "PreviousCount": 134,
+            "CurrentCount": 134,
+            "Unchanged": true,
+            "Changes": []
+          }
+        ]
+      },
+      {
+        "Assembly": "Fungus.dll",
+        "PriorBytesVerifiedAgainstBaseline": true,
+        "PreviousSha256": "BCB6D47EB31DEDC5D23D0DA281E0835AF0F939F30B64A39AAE7D5F6DAB96CAD2",
+        "CurrentSha256": "BCB6D47EB31DEDC5D23D0DA281E0835AF0F939F30B64A39AAE7D5F6DAB96CAD2",
+        "Comparison": [
+          {
+            "Category": "Methods",
+            "PreviousCount": 7508,
+            "CurrentCount": 7508,
+            "Unchanged": true,
+            "Changes": []
+          },
+          {
+            "Category": "Types",
+            "PreviousCount": 1080,
+            "CurrentCount": 1080,
+            "Unchanged": true,
+            "Changes": []
+          }
+        ]
+      },
+      {
+        "Assembly": "OBB.Framework.dll",
+        "PriorBytesVerifiedAgainstBaseline": true,
+        "PreviousSha256": "BC6EBC4BDF1DF52E74FAFA687D66112BF94808C1ECD25B80D3D3F3913C93175F",
+        "CurrentSha256": "BC6EBC4BDF1DF52E74FAFA687D66112BF94808C1ECD25B80D3D3F3913C93175F",
+        "Comparison": [
+          {
+            "Category": "Methods",
+            "PreviousCount": 64,
+            "CurrentCount": 64,
+            "Unchanged": true,
+            "Changes": []
+          },
+          {
+            "Category": "Types",
+            "PreviousCount": 24,
+            "CurrentCount": 24,
+            "Unchanged": true,
+            "Changes": []
+          }
+        ]
+      },
+      {
+        "Assembly": "Unity.Addressables.dll",
+        "PriorBytesVerifiedAgainstBaseline": true,
+        "PreviousSha256": "E465825C428277722009E4DC52C6E9BBC73F923E7DB7CAE1223992CBF053B8CA",
+        "CurrentSha256": "E465825C428277722009E4DC52C6E9BBC73F923E7DB7CAE1223992CBF053B8CA",
+        "Comparison": [
+          {
+            "Category": "Methods",
+            "PreviousCount": 652,
+            "CurrentCount": 652,
+            "Unchanged": true,
+            "Changes": []
+          },
+          {
+            "Category": "Types",
+            "PreviousCount": 89,
+            "CurrentCount": 89,
+            "Unchanged": true,
+            "Changes": []
+          }
+        ]
+      },
+      {
+        "Assembly": "Unity.ResourceManager.dll",
+        "PriorBytesVerifiedAgainstBaseline": true,
+        "PreviousSha256": "5650713D1F53F6A2C0817D5225162D39D97596D57507AF4CF28931C9C8BDC626",
+        "CurrentSha256": "5650713D1F53F6A2C0817D5225162D39D97596D57507AF4CF28931C9C8BDC626",
+        "Comparison": [
+          {
+            "Category": "Methods",
+            "PreviousCount": 886,
+            "CurrentCount": 886,
+            "Unchanged": true,
+            "Changes": []
+          },
+          {
+            "Category": "Types",
+            "PreviousCount": 125,
+            "CurrentCount": 125,
+            "Unchanged": true,
+            "Changes": []
+          }
+        ]
+      }
+    ],
+    "Scope": "All methods and type layout hashes in five resource-loading dependencies, including generated nested coroutine types; old source DLL bytes verified against the published 26844506 baseline. No game code execution."
+  },
+  "ReviewedCoreSurfaceDelta": {
+    "Passed": true,
+    "ExistingMethodsUnchanged": 150,
+    "OtherTypeLayoutsUnchanged": 34,
+    "CurrentMethodCount": 151,
+    "CurrentTypeCount": 35,
+    "Review": "CommonPanel adds a Boolean _showCalled field. Show(bool,bool) now sets it to true after the early return check. No portrait loader or binding changed in the inspected surface. Actual UI replacement is verified separately."
+  },
+  "StoryDeltaReview": "Four changed methods outside the unchanged StoryCharacterController closure (60 methods and 14 types). No general story or save/load equivalence is inferred.",
+  "PriorSnapshotValidation": {
+    "ComparisonBuildId": "26844506",
+    "FixedFiles": 395,
+    "Differences": [],
+    "Passed": true,
+    "BaselineSHA256": "A67634DCC137BC3326C13D8E787957373B1D666E83A871A061B2BEE932AB26CD"
+  },
+  "FixedResourceDelta": {
+    "FixedFilesCompared": 395,
+    "FixedFilesUnchanged": 362,
+    "FixedFilesChanged": [
+      {
+        "RelativePath": "Mortal_Data/globalgamemanagers.assets",
+        "Category": "SceneAndSerializedAssets",
+        "PreviousSha256": "E8DF7E0E3900C1794312361C8A962BAD6C864D54806D1798532D01083FB75A37",
+        "CurrentSha256": "F83AE625F31C721EA12AECCF06845DC344E802447A2C06AB048F41EAA73A84FB"
+      },
+      {
+        "RelativePath": "Mortal_Data/globalgamemanagers.assets.resS",
+        "Category": "SceneAndSerializedAssets",
+        "PreviousSha256": "0AA6E89A512004344F1E5D1DF9B3218C4C748C00FB10B553739A2380E9D0C95C",
+        "CurrentSha256": "6D1BE75F6C3B372F9C16A3026003CA59EA05207C5FFE6B27CF8E4018F0A90E8A"
+      },
+      {
+        "RelativePath": "Mortal_Data/level0",
+        "Category": "SceneAndSerializedAssets",
+        "PreviousSha256": "3FFCBF50E92EA4D9A58A4D6DF19EA3F28921FE9E92C6AB7D47C7CB9607E1E7F4",
+        "CurrentSha256": "BF0978EDBABFBFE4C9E05CB0EBFDF8741AE3DF27EAB7C4C83FA490B85300ACB9"
+      },
+      {
+        "RelativePath": "Mortal_Data/level1",
+        "Category": "SceneAndSerializedAssets",
+        "PreviousSha256": "A4E41C2806063BC0E61350B7E9B0702DEAA353FD8DA5844316E59418AC352E3D",
+        "CurrentSha256": "FC1004D55447B43AC76594F44925EB452906037AB7C6C4E056D7B6CA4A490AD4"
+      },
+      {
+        "RelativePath": "Mortal_Data/level10",
+        "Category": "SceneAndSerializedAssets",
+        "PreviousSha256": "5AE1C95957601E380D227B933FFE1F99E9E3F3F5D5BD2FC2A94676E5767D0FB7",
+        "CurrentSha256": "7CB63704D780AA3BA541B6938F1C83FFF4056C7F45C1491D40B5149BAA757BAA"
+      },
+      {
+        "RelativePath": "Mortal_Data/level2",
+        "Category": "SceneAndSerializedAssets",
+        "PreviousSha256": "8BE17EBC0130EFB65C547184596AB5D5B8A6CEB8924BCAE6EBC3BF8990554F69",
+        "CurrentSha256": "BF1EFFD7C297BAB4F754864C92B42B7872E57FC26AC4FCF47D6B5C54070ADA6E"
+      },
+      {
+        "RelativePath": "Mortal_Data/level3",
+        "Category": "SceneAndSerializedAssets",
+        "PreviousSha256": "BCFC8AB4E3597C137CE80C4068A30CEEB38AA1ADE26578F61E66B97D0AEF9B0C",
+        "CurrentSha256": "39B24E39F806417C4B64EEE5F489F6B056413B53C4C9653F5BC706279F887E8B"
+      },
+      {
+        "RelativePath": "Mortal_Data/level4",
+        "Category": "SceneAndSerializedAssets",
+        "PreviousSha256": "B68A5AFCDD8E37E5636D071673FC58FD12CD49A2963B6B2673BC010C55ADCDFE",
+        "CurrentSha256": "7716FB14D3BE4FBEC8CE52C022C47A183BC4FD21C0A990E490DD965BECB96793"
+      },
+      {
+        "RelativePath": "Mortal_Data/level5",
+        "Category": "SceneAndSerializedAssets",
+        "PreviousSha256": "131630F63B84C44EB23D555327B82F1E5E3500482CE897929CD64C41E6072E49",
+        "CurrentSha256": "660A55E847DD088E8E598BC7FF4E6C25D7097BE1DD27926488CD170DD1663559"
+      },
+      {
+        "RelativePath": "Mortal_Data/level6",
+        "Category": "SceneAndSerializedAssets",
+        "PreviousSha256": "3335F36D2D18195208A51336779AE9F459FBDB40A8383A3735FC7B5D8B3606A0",
+        "CurrentSha256": "6C4CFA8F7019A37FFCCC1994FFD1169AFFC7A5B414C5423ED59FDAC7B42151AC"
+      },
+      {
+        "RelativePath": "Mortal_Data/level7",
+        "Category": "SceneAndSerializedAssets",
+        "PreviousSha256": "CCF8D2554F2888CB57A27EE516151EEB833F58E7D329F8705E17026A3A6C7AFB",
+        "CurrentSha256": "0B3E80ED749E35084F8E2FB3E91397B04B05A394AE532D7C3B30159F06352E31"
+      },
+      {
+        "RelativePath": "Mortal_Data/level8",
+        "Category": "SceneAndSerializedAssets",
+        "PreviousSha256": "3AB0558B545E9330FE7537E054E3CC9420669D9736FD8E66DB0C388D7766C182",
+        "CurrentSha256": "828FCAA3984CE601795F7875042E5D51FAE0BDCDB725A140B42AAF89370D305C"
+      },
+      {
+        "RelativePath": "Mortal_Data/level9",
+        "Category": "SceneAndSerializedAssets",
+        "PreviousSha256": "C841B1BBB6491A446783F8F5F3ADB8E50D6B9C6835774A96EA20BEE68C7DDAB2",
+        "CurrentSha256": "EDF6B54B1378D33A9F10689712EB0AF952FA12019FC2EECC8FB9506047A2BC2A"
+      },
+      {
+        "RelativePath": "Mortal_Data/Managed/Mortal.Combat.dll",
+        "Category": "ManagedDependencies",
+        "PreviousSha256": "4DA2BB817C4B90D184941DB7B4A8DC3DF8BEA553CA2F87D2738AEB60E98B5E36",
+        "CurrentSha256": "16B3D6C6619B6FDD3A1579BFF11448B27088660D0A5D567010ACF81A9A10F495"
+      },
+      {
+        "RelativePath": "Mortal_Data/Managed/Mortal.Story.dll",
+        "Category": "ManagedDependencies",
+        "PreviousSha256": "2FC8F7381D17C2C5DAFEA63F667044C91CD1C5B8AAC6F287FBB24359B1D67F50",
+        "CurrentSha256": "43AC768AE5350B46A135437610AAE94898F9B3398EA7013C718DB39E46DF0F56"
+      },
+      {
+        "RelativePath": "Mortal_Data/resources.assets",
+        "Category": "SceneAndSerializedAssets",
+        "PreviousSha256": "1EDF5CEC85E8DE3BEE7C938DC4022A55B1AE514F1E3437EFB735CFCA4EE86D54",
+        "CurrentSha256": "53C5F0E0CE38112E39885D63110B323FD4E0A28AD961564FE93375B068BABF16"
+      },
+      {
+        "RelativePath": "Mortal_Data/sharedassets0.assets",
+        "Category": "SceneAndSerializedAssets",
+        "PreviousSha256": "0EB9B8A266388FC0B63413BD93F54E06D1CB9C6D321A3002095D27CBE9F771E2",
+        "CurrentSha256": "5C6721E8DED7131A773B4900C932D6C035763B8C21C4D38110F531847712963C"
+      },
+      {
+        "RelativePath": "Mortal_Data/sharedassets1.assets",
+        "Category": "SceneAndSerializedAssets",
+        "PreviousSha256": "A52E2819D76122038B5370F70A0BA3B49D0033BD6DA81698B0D33F92C16C1C6D",
+        "CurrentSha256": "88058F31EE43E0A862AA34F5C43E06BEB95CC026535495270E24701DF785B73C"
+      },
+      {
+        "RelativePath": "Mortal_Data/sharedassets1.assets.resS",
+        "Category": "SceneAndSerializedAssets",
+        "PreviousSha256": "04F8968324188668DD3B290899B17346221BE54B8C3D08D8EDCDA1D9F80912A5",
+        "CurrentSha256": "DC0EB4469233BAFC48F89C14181602A9EEE95F4002060E407186A8046244E661"
+      },
+      {
+        "RelativePath": "Mortal_Data/sharedassets10.assets",
+        "Category": "SceneAndSerializedAssets",
+        "PreviousSha256": "7A93E5B5997E25259FC40D7EF825BA60E9CBEF01598BC90F769E49D624556181",
+        "CurrentSha256": "2E447F1F71BF49F0A524577097DF36174F65FB882BAEC71FED7DA55C60B2364A"
+      },
+      {
+        "RelativePath": "Mortal_Data/sharedassets2.assets",
+        "Category": "SceneAndSerializedAssets",
+        "PreviousSha256": "4C73BC6DC7A5306273AC5FB873B81D5335869AFFEFAA8D16C46C5D3677E55260",
+        "CurrentSha256": "42C9AAC9AAA54EBC0194B179F510B542719768ADEB204C5A0D6D287478F7C479"
+      },
+      {
+        "RelativePath": "Mortal_Data/sharedassets3.assets",
+        "Category": "SceneAndSerializedAssets",
+        "PreviousSha256": "327C56C19B58631B60A24E09036EFD2A2A2C0C1D1EE044E5BEB0F98EA825407C",
+        "CurrentSha256": "055A422237E57F7511D83D97D8D3EB0CD35B9C538AAF280080A9400389CEC906"
+      },
+      {
+        "RelativePath": "Mortal_Data/sharedassets4.assets",
+        "Category": "SceneAndSerializedAssets",
+        "PreviousSha256": "58F6454EAF404AE675665CFAF3D5844FBC6D803EFE9E832B1C702295C887CF45",
+        "CurrentSha256": "1C1425CBFE94CFEB7BF903F09AD4119DDF922C5E2DDE353F780BA080F4787205"
+      },
+      {
+        "RelativePath": "Mortal_Data/sharedassets5.assets",
+        "Category": "SceneAndSerializedAssets",
+        "PreviousSha256": "FE8BB044B19D10F4CCC743EDA435A48DF665EF40FD9A80EB9306DF43BA2F1FA0",
+        "CurrentSha256": "92B06CA53A2C707BA1EA97F38718C67043789DDDC6D16B14014C4AEEF18B0AC5"
+      },
+      {
+        "RelativePath": "Mortal_Data/sharedassets6.assets",
+        "Category": "SceneAndSerializedAssets",
+        "PreviousSha256": "B29CD214EDB8176DC41F3A8722F2D91CE72ED848CB2F7C00A79666975AB41481",
+        "CurrentSha256": "2842D411F515EEF163A67D460C9F47ED0FAF058BE6BFE313BBBD29AD640C80A4"
+      },
+      {
+        "RelativePath": "Mortal_Data/sharedassets7.assets",
+        "Category": "SceneAndSerializedAssets",
+        "PreviousSha256": "12EBABE764FE54B47A5CEEB68061F2D52A86B1C2E5BFF901CD1E28A7C49EA200",
+        "CurrentSha256": "5F49D7918CF4FEB3FB915F0F53919580A66637E2F2FDB0BAA63F6340836F4F3F"
+      },
+      {
+        "RelativePath": "Mortal_Data/sharedassets8.assets",
+        "Category": "SceneAndSerializedAssets",
+        "PreviousSha256": "42F076F4E0FD855E9820920F2A12804441625A541413629B37A5E5B2269A11C2",
+        "CurrentSha256": "DF7B8C6F9FDE482F318D98B40A891CC021F36F8B41625B4E82B0D9BC96C5228E"
+      },
+      {
+        "RelativePath": "Mortal_Data/sharedassets9.assets",
+        "Category": "SceneAndSerializedAssets",
+        "PreviousSha256": "9D069D123A434B0692CDC6BA6F4D2345599D319342348BFC58D6A5719FF5A8BC",
+        "CurrentSha256": "FBBE78F944565EBF50145A49289FE14FE01F5E89821EEEBDA38AAF6D6B282DA4"
+      },
+      {
+        "RelativePath": "Mortal_Data/StreamingAssets/aa/catalog.json",
+        "Category": "AddressablesCatalog",
+        "PreviousSha256": "A6CF2896583089E644D668F4896B7EAA4DFCDAEDD832A3650973BB1F7754725D",
+        "CurrentSha256": "6DDE06D2AA9531B567119B3F55A119A9E6D8207FF810D27DDA18B681483387C4"
+      },
+      {
+        "RelativePath": "Mortal_Data/StreamingAssets/aa/StandaloneWindows64/combat_02_assets_all_055cafeda9eeddf30e038af14a243c6f.bundle",
+        "Category": "AddressablesBundles",
+        "PreviousSha256": "07D7BE53896AFFB60C0C35FC3715755B2D00347D05C8DDFED0BB9F1167D01631",
+        "CurrentSha256": null
+      },
+      {
+        "RelativePath": "Mortal_Data/StreamingAssets/aa/StandaloneWindows64/combat_assets_all_357a1bc388c7a5b28f9d0bbaae1f0920.bundle",
+        "Category": "AddressablesBundles",
+        "PreviousSha256": "D1008EB4F4C21F6D76DE000D631F8B51E96D4DA7350F27F8A57A325EB32A7C9C",
+        "CurrentSha256": null
+      },
+      {
+        "RelativePath": "Mortal_Data/StreamingAssets/aa/StandaloneWindows64/picture_02_assets_all_2528bf6d0057b975c78ed2fba6b541ba.bundle",
+        "Category": "AddressablesBundles",
+        "PreviousSha256": "86B26A05D2215ACDDB7661B004E5B97003A32B4721893C53F18F823784763E1F",
+        "CurrentSha256": null
+      },
+      {
+        "RelativePath": "Mortal_Data/StreamingAssets/aa/StandaloneWindows64/picture_assets_all_b3d1a6f0e9d7d9df41e76ce75acff0c7.bundle",
+        "Category": "AddressablesBundles",
+        "PreviousSha256": "2BFE4C06D2BA5462ACF20B6780E85EDD248F825605D667383D3C666253275FDB",
+        "CurrentSha256": null
+      }
+    ]
+  },
+  "AdditionalInternalIds": [
+    "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\StandaloneWindows64\\combat_02_assets_all_89ea85e8a6e63004dc1e276f5ef787e2.bundle",
+    "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\StandaloneWindows64\\combat_assets_all_60428e510d8c026d1f9b520a087ec18f.bundle",
+    "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\StandaloneWindows64\\picture_02_assets_all_96a1a50480584ee347f60124a0ff2c3c.bundle",
+    "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\StandaloneWindows64\\picture_assets_all_ebe7ebe2b4ac1c3b487f05c8d5d5392f.bundle"
+  ],
+  "RemovedInternalIds": [
+    "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\StandaloneWindows64\\combat_02_assets_all_055cafeda9eeddf30e038af14a243c6f.bundle",
+    "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\StandaloneWindows64\\combat_assets_all_357a1bc388c7a5b28f9d0bbaae1f0920.bundle",
+    "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\StandaloneWindows64\\picture_02_assets_all_2528bf6d0057b975c78ed2fba6b541ba.bundle",
+    "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\StandaloneWindows64\\picture_assets_all_b3d1a6f0e9d7d9df41e76ce75acff0c7.bundle"
+  ]
+}

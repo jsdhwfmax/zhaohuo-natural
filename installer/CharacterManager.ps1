@@ -22,11 +22,12 @@ function Get-PortraitApplyPlan {
     $dependencies=@(Read-ZHDependencies $root);$environment=Get-ZHEnvironment $paths.Game $dependencies
     $manifest=Read-ZHState $paths;$manifestHash=$null
     $actions=@();$legacyActions=@();$mirror=$null
+    $detached=Test-ZHDetachedRuntime $paths $manifest
     if($manifest){
-        if(-not(Test-Path -LiteralPath (Get-ZHChild $paths.Game 'doorstop_config.ini') -PathType Leaf)){throw '已安装环境缺少 doorstop_config.ini，请先卸载并恢复后重新安装。'}
+        if(-not $detached -and -not(Test-Path -LiteralPath (Get-ZHChild $paths.Game 'doorstop_config.ini') -PathType Leaf)){throw '已安装环境缺少 doorstop_config.ini，请先卸载并恢复后重新安装。'}
         $manifestHash=Get-ZHHash $paths.Manifest
         $after=ConvertTo-ZHCharacterState $paths $manifest $catalog
-        if($environment -eq 'CoffeeCompanion'){$mirror=Find-ZHCoffeeMirror $paths $manifest}
+        if($environment -eq 'CoffeeCompanion' -or $detached){$mirror=Find-ZHCoffeeMirror $paths $manifest}
     }else{
         if(Test-Path -LiteralPath $paths.Plugin){throw '检测到未登记的本包目录。为保护手工文件，不能自动覆盖；请先把该目录完整备份到游戏目录外，再重试。'}
         if(Test-Path -LiteralPath $paths.Disabled){throw '旧插件停用路径已存在，但没有本包记录。请保留文件并先处理冲突。'}
@@ -80,7 +81,7 @@ function Get-PortraitApplyPlan {
         }
         $selected.InstalledPayload=[pscustomobject]@{VariantId=$VariantId;AssetFingerprint=$variant.AssetFingerprint}
     }
-    if(-not $manifest -and $environment -ne 'CoffeeCompanion'){
+    if($detached -or (-not $manifest -and $environment -ne 'CoffeeCompanion')){
         if($environment-eq 'CleanGame'){
             foreach($entry in $dependencies){$actions+=New-ZHCharacterAction $entry.RelativePath $entry.Source $entry.Sha256 'Runtime' $null}
         }elseif(-not(Test-Path -LiteralPath (Get-ZHChild $paths.Game 'doorstop_config.ini'))){
@@ -151,7 +152,8 @@ function Set-PortraitAppearance {
             if($CheckOnly){return [pscustomobject]@{Status='RecoveryRequired';CharacterId=$CharacterId;VariantId=$VariantId;RequiresMigration=$false;ChangedFiles=0}}
         }
         $plan=Get-PortraitApplyPlan -GamePath $GamePath -PackageRoot $PackageRoot -CharacterId $CharacterId -VariantId $VariantId
-        if($plan.Environment -eq 'CoffeeCompanion'){Write-ZHLog $Log '已识别咖啡伴侣，共用现有加载器和运行库，不覆盖其文件。'}
+        if($plan.Environment -eq 'CoffeeCompanion'){Write-ZHLog $Log '已核验咖啡伴侣使用的 be.789 运行库，将沿用现有加载器。'}
+        elseif($plan.Manifest -and $plan.Environment -eq 'CleanGame'){Write-ZHLog $Log '共用加载器已移除，本次计划补齐美化包运行库。'}
         $status=if($CheckOnly){'Checked'}elseif($plan.NoOp){'NoOp'}else{'Applied'}
         if($CheckOnly){Write-ZHLog $Log ('检查通过；角色 '+$CharacterId+'，外观 '+$VariantId+'，待修改 '+$plan.Actions.Count+' 个文件。未写入游戏。')}
         elseif($plan.NoOp){Write-ZHLog $Log '当前角色已是所选外观，文件核验通过，无需重复覆盖。'}

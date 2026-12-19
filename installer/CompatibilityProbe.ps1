@@ -7,6 +7,7 @@ $script:ZHCompatibilityBaseline26021712Hash = '70F16F0205A49450740B0D4216292EE66
 $script:ZHCompatibilityBaseline26073097Hash = 'E448C4F8E3A9D9D57DBA5BB2779B0A0774995BF7BDDDE1448421A086839DEC53'
 $script:ZHCompatibilityBaseline26237817Hash = '022B17E3598D441E60B887FE130389BFA9DBB7D81F1600F65B4F3FC5CC19AD6F'
 $script:ZHCompatibilityBaseline26844506Hash = 'A67634DCC137BC3326C13D8E787957373B1D666E83A871A061B2BEE932AB26CD'
+$script:ZHCompatibilityBaseline27412509Hash = 'EFB44B453BCEBF297CCC67885554A899ED2D8B41DEBFF65D0EBED1F2265513BB'
 function Get-ZHCPHash([string]$Path) { (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash }
 function Get-ZHCPChild([string]$Root, [string]$Relative) {
     if ([string]::IsNullOrWhiteSpace($Relative) -or [IO.Path]::IsPathRooted($Relative) -or $Relative.Contains(':') -or @($Relative -split '[\\/]' | Where-Object {$_ -in @('','..','.')}).Count) { throw '兼容性检查遇到不安全的相对路径。' }
@@ -237,6 +238,7 @@ function Get-ZHCompatibilityBaselineFiles {
         [pscustomobject]@{RelativePath='installer/compatibility-baseline-26073097.json';Sha256=$script:ZHCompatibilityBaseline26073097Hash}
         [pscustomobject]@{RelativePath='installer/compatibility-baseline-26237817.json';Sha256=$script:ZHCompatibilityBaseline26237817Hash}
         [pscustomobject]@{RelativePath='installer/compatibility-baseline-26844506.json';Sha256=$script:ZHCompatibilityBaseline26844506Hash}
+        [pscustomobject]@{RelativePath='installer/compatibility-baseline-27412509.json';Sha256=$script:ZHCompatibilityBaseline27412509Hash}
     )
 }
 function Test-ZhaoHuoCompatibility {

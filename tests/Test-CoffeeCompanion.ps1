@@ -91,6 +91,41 @@ $names=Add-Coffee $c
 $external=Shared-Snapshot $c $names
 Uninstall-PortraitManager -GamePath $c -Log $quiet
 Assert ((Same $external (Shared-Snapshot $c $names))) 'Direct uninstall before reapply preserves Coffee'
-$report=[ordered]@{Passed=$true;TestCount=$checks.Count;Checks=@($checks.ToArray());CodeHashAlgorithm='SHA256-UTF8-noBOM-LF-v1';CodeHashes=$codeHashes;RuntimeInputs=$external;Scope='Offline synthetic game, real manager assets and separately built Coffee 3.8.3 fixture. No third-party binaries distributed.'}
+# Reproduce the two upstream uninstall branches by moving only fixture data.
+$removed=Join-Path $work 'uninstalled'
+New-Item -ItemType Directory -Path $removed -Force|Out-Null
+Move-Item -LiteralPath (Join-Path $b 'BepInEx\plugins\LOMAssistant') -Destination (Join-Path $removed 'coffee-B')
+$retained=@($names|Where-Object{$_ -notlike 'BepInEx\plugins\*'})
+$before=Shared-Snapshot $b $retained
+Assert ((Apply $b player white).Status -eq 'Applied') 'Retained be.789 without Coffee plugin supports switching'
+Assert (Same $before (Shared-Snapshot $b $retained)) 'Retained loader and core are not overwritten'
+Uninstall-PortraitManager -GamePath $b -Log $quiet
+Assert (Same $before (Shared-Snapshot $b $retained)) 'Retained core survives direct uninstall'
+$d=New-Game 'D'
+$null=Apply $d player xianxia
+$null=Apply $d 'xiahou-lan' refined
+$names=Add-Coffee $d
+$held=Join-Path $d 'BepInEx\DisabledMods\20261219_204400'
+New-Item -ItemType Directory -Path $held -Force|Out-Null
+Move-Item -LiteralPath (Join-Path $d $plugin) -Destination $held
+foreach($rel in @('BepInEx\plugins\LOMAssistant','winhttp.dll','BepInEx\core')){
+    Move-Item -LiteralPath (Join-Path $d $rel) -Destination $removed
+}
+$before=Snapshot $d
+$failed=$false
+try{$null=Apply $d player white}catch{$failed=$_.Exception.Message -match '不完整|未知'}
+Assert ($failed -and (Same $before (Snapshot $d))) 'Partial removal remains blocked without writes'
+Move-Item -LiteralPath (Join-Path $d 'doorstop_config.ini') -Destination $removed
+$before=Snapshot $d
+$backup=Snapshot $held
+Assert ((Check $d player white).Status -eq 'Checked' -and (Same $before (Snapshot $d))) 'Removed framework and disabled portraits can be checked without modifying files'
+Assert ((Apply $d player white).Status -eq 'Applied') 'Restores shipped framework and switches a disabled xianxia portrait to white'
+Assert ((Get-PortraitManagerState $d $package).CanApply -and (Same $backup (Snapshot $held))) 'Restored install valid and disabled backup untouched'
+Assert (((State $d).Characters|Where-Object Id -eq 'xiahou-lan').SelectedVariantId -eq 'refined') 'Unrelated character selection retained'
+Assert ((Hash (Join-Path $d 'winhttp.dll')) -eq (Hash (Join-Path $repo 'Loader\winhttp.dll'))) 'Restored runtime uses the pinned offline loader'
+Assert ((Apply $d player white).Status -eq 'NoOp') 'Reapplying after recovery does not change files'
+Uninstall-PortraitManager -GamePath $d -Log $quiet
+Assert ((-not (Test-Path (Join-Path $d 'winhttp.dll'))) -and (Same $backup (Snapshot $held))) 'Uninstall removes only the reinstalled framework and active art'
+$report=[ordered]@{Passed=$true;TestCount=$checks.Count;Checks=@($checks.ToArray());CodeHashAlgorithm='SHA256-UTF8-noBOM-LF-v1';CodeHashes=$codeHashes;RuntimeInputs=$external;Scope='Offline synthetic game, real manager assets and separately built Coffee 3.9.1 fixture. No third-party binaries distributed.'}
 if($OutputPath){Save-Json $OutputPath $report}
 Write-Host ('Passed: '+$checks.Count)

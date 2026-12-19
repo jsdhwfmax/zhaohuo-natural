@@ -1,0 +1,93 @@
+﻿{
+    "Passed":  true,
+    "ActualGameRun":  false,
+    "Scope":  "Known fingerprint group and fallback routing in isolated copied-file fixtures; no install/uninstall and no game process execution.",
+    "PowerShellVersion":  "5.1.26100.10248",
+    "GameBuildId":  "27412509",
+    "TestCount":  18,
+    "Tests":  [
+                  {
+                      "Test":  "All previously supported build groups are retained",
+                      "Passed":  true
+                  },
+                  {
+                      "Test":  "Current declared fingerprint matches the observed game: Assembly-CSharp.dll",
+                      "Passed":  true
+                  },
+                  {
+                      "Test":  "Current declared fingerprint matches the observed game: Mortal.Core.dll",
+                      "Passed":  true
+                  },
+                  {
+                      "Test":  "Current declared fingerprint matches the observed game: Mortal.Story.dll",
+                      "Passed":  true
+                  },
+                  {
+                      "Test":  "Current declared fingerprint matches the observed game: Fungus.dll",
+                      "Passed":  true
+                  },
+                  {
+                      "Test":  "Exact current build and all four fingerprints use the verified group",
+                      "Passed":  true
+                  },
+                  {
+                      "Test":  "Different Steam owner metadata does not affect build recognition",
+                      "Passed":  true
+                  },
+                  {
+                      "Test":  "Exact current group does not invoke the unknown-build probe",
+                      "Passed":  true
+                  },
+                  {
+                      "Test":  "Same four DLLs with a future build require the offline probe",
+                      "Passed":  true
+                  },
+                  {
+                      "Test":  "Missing Steam manifest cannot claim the known build",
+                      "Passed":  true
+                  },
+                  {
+                      "Test":  "Current DLLs cannot claim the prior verified build",
+                      "Passed":  true
+                  },
+                  {
+                      "Test":  "One modified DLL disables the current build fast path",
+                      "Passed":  true
+                  },
+                  {
+                      "Test":  "Read-only source preserved: Mortal.exe",
+                      "Passed":  true
+                  },
+                  {
+                      "Test":  "Read-only source preserved: UnityPlayer.dll",
+                      "Passed":  true
+                  },
+                  {
+                      "Test":  "Read-only source preserved: Mortal_Data/Managed/Assembly-CSharp.dll",
+                      "Passed":  true
+                  },
+                  {
+                      "Test":  "Read-only source preserved: Mortal_Data/Managed/Mortal.Core.dll",
+                      "Passed":  true
+                  },
+                  {
+                      "Test":  "Read-only source preserved: Mortal_Data/Managed/Mortal.Story.dll",
+                      "Passed":  true
+                  },
+                  {
+                      "Test":  "Read-only source preserved: Mortal_Data/Managed/Fungus.dll",
+                      "Passed":  true
+                  }
+              ],
+    "CodeHashAlgorithm":  "SHA256-UTF8-noBOM-LF-v1",
+    "CodeHashes":  [
+                       {
+                           "Path":  "installer/ZhaoHuoInstaller.psm1",
+                           "Sha256":  "9B9BDBAEB322EB1ED74F0C1ABBA701DD947CA91F00AF44F6306C725BB07F5CDC"
+                       },
+                       {
+                           "Path":  "tests/Test-Build27412509Validation.ps1",
+                           "Sha256":  "A89B7CF9238439A66B0663C73CF166E2C8EA4F4AA3ED6A8473C3B48AEDC3B662"
+                       }
+                   ]
+}

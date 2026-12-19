@@ -27,13 +27,22 @@ function Test-ZHCoffeeMarker([string]$Game) {
 function Test-ZHFrameworkFile([string]$Relative) {
     return ($Relative -in @('winhttp.dll','doorstop_config.ini') -or $Relative -match '^BepInEx\\core\\[^\\:]+\.(dll|xml)$')
 }
+# Coffee's uninstaller keeps its Mono runtime when another plugin is present.
+# A loader fingerprint is only a candidate. Test-ZHCoffee still checks all core DLLs.
+function Test-ZHRetainedLoader([string]$Game) {
+    $loader=Get-ZHChild $Game 'winhttp.dll';Assert-ZHNoLink $loader
+    return ((Test-Path -LiteralPath $loader -PathType Leaf) -and (Get-ZHHash $loader) -eq $script:CoffeeLoader)
+}
 function Test-ZHCoffee([string]$Game) {
-    if(-not (Test-ZHCoffeeMarker $Game)){return $false}
-    $dir=Get-ZHChild $Game 'BepInEx\plugins\LOMAssistant'
-    foreach($name in @('LOMAssistant','Newtonsoft.Json')){
-        $file=Get-ZHChild $dir ($name+'.dll');Assert-ZHNoLink $file
-        try{$id=[Reflection.AssemblyName]::GetAssemblyName($file)}catch{throw "咖啡伴侣组件缺失或损坏：$name.dll。请先修复咖啡伴侣。"}
-        if($id.Name -cne $name){throw "咖啡伴侣组件名称不符：$name.dll。"}
+    $marker=Test-ZHCoffeeMarker $Game
+    if(-not $marker -and -not (Test-ZHRetainedLoader $Game)){return $false}
+    if($marker){
+        $dir=Get-ZHChild $Game 'BepInEx\plugins\LOMAssistant'
+        foreach($name in @('LOMAssistant','Newtonsoft.Json')){
+            $file=Get-ZHChild $dir ($name+'.dll');Assert-ZHNoLink $file
+            try{$id=[Reflection.AssemblyName]::GetAssemblyName($file)}catch{throw "咖啡伴侣组件缺失或损坏：$name.dll。请先修复咖啡伴侣。"}
+            if($id.Name -cne $name){throw "咖啡伴侣组件名称不符：$name.dll。"}
+        }
     }
     $loader=Get-ZHChild $Game 'winhttp.dll';$config=Get-ZHChild $Game 'doorstop_config.ini'
     foreach($p in @($loader,$config)){Assert-ZHNoLink $p;if(-not (Test-Path -LiteralPath $p -PathType Leaf)){throw '咖啡伴侣缺少加载器或配置，请先修复咖啡伴侣。'}}
@@ -77,4 +86,18 @@ function Find-ZHCoffeeMirror([object]$Paths,[object]$Manifest,[switch]$Recovery)
         }
     }
     throw '未找到与安装记录完全一致的美化目录。请检查咖啡伴侣的 DisabledMods 备份，暂时不要删文件。'
+}
+
+# Never repair a partly deleted or modified framework. Missing shared files
+# are recoverable only with a recorded handoff or a complete disabled backup.
+function Test-ZHDetachedRuntime([object]$Paths,[object]$Manifest) {
+    if(-not $Manifest -or $Manifest.SchemaVersion -notin @(3,4)){return $false}
+    if(Test-ZHCoffeeMarker $Paths.Game){return $false}
+    foreach($relative in @('winhttp.dll','doorstop_config.ini','BepInEx\core')){
+        $file=Get-ZHChild $Paths.Game $relative;Assert-ZHNoLink $file
+        if(Test-Path -LiteralPath $file){return $false}
+    }
+    if($Manifest.PSObject.Properties['Environment'] -and $Manifest.Environment -eq 'CoffeeCompanion'){return $true}
+    if(Test-Path -LiteralPath $Paths.Plugin){return $false}
+    return [bool](Find-ZHCoffeeMirror $Paths $Manifest)
 }

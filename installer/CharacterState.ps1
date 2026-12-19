@@ -65,8 +65,9 @@ function Assert-ZHInstalledFiles([object]$Paths,[object]$Manifest,[bool]$Coffee=
 function ConvertTo-ZHCharacterState([object]$Paths,[object]$Manifest,[object]$Catalog) {
     if($Manifest.SchemaVersion-notin @(3,4)){throw '早期私人安装记录未纳入自动迁移，请先使用原包或当前卸载入口恢复；不要删除备份。'}
     $coffee=Test-ZHCoffee $Paths.Game
-    $mirror=if($coffee){Find-ZHCoffeeMirror $Paths $Manifest}
-    $records=@(Assert-ZHInstalledFiles $Paths $Manifest $coffee $mirror)
+    $detached=Test-ZHDetachedRuntime $Paths $Manifest
+    $mirror=if($coffee -or $detached){Find-ZHCoffeeMirror $Paths $Manifest}
+    $records=@(Assert-ZHInstalledFiles $Paths $Manifest ($coffee -or $detached) $mirror)
     if($Manifest.SchemaVersion-eq 3){
         if(($Manifest.PSObject.Properties['AdoptedUntrackedPayload'] -and $Manifest.AdoptedUntrackedPayload) -or @($records|Where-Object{$_.Category-eq 'Plugin' -and $_.WasPresent}).Count){throw '此安装来自手工文件接管，不能自动多角色升级；请先卸载并归档原文件。'}
         $plugin=@($records|Where-Object Category -eq 'Plugin')
@@ -125,8 +126,8 @@ function ConvertTo-ZHCharacterState([object]$Paths,[object]$Manifest,[object]$Ca
         foreach($id in $script:CharacterIds){if($id-notin $script:LegacyCharacterIds){$result.Characters+=@([pscustomobject]@{Id=$id;SelectedVariantId='original';InstalledPayload=$null})}}
         $result.RuntimeProtocol=2
     }
-    if($coffee){
-        Set-ZHProperty $result 'Environment' 'CoffeeCompanion'
+    if($coffee -or $detached){
+        Set-ZHProperty $result 'Environment' $(if($detached){'CleanGame'}else{'CoffeeCompanion'})
         $result.OwnedFiles=@($result.OwnedFiles|Where-Object{-not (Test-ZHFrameworkFile $_.RelativePath)})
     }
     return $result
@@ -153,7 +154,8 @@ function Get-PortraitManagerState {
             if($manifest.Status-ne 'installed'){$result.Status='RecoveryRequired';throw '安装事务尚未完成，请先恢复。'}
             $result.Status='Modified';$state=ConvertTo-ZHCharacterState $paths $manifest $catalog
             $result.Status='Installed';$result.RequiresMigration=($manifest.SchemaVersion-eq 3 -or $manifest.RuntimeProtocol-ne $catalog.RuntimeProtocol);$result.CanApply=$catalog.PackageReady;$result.Message='已核验各角色当前外观。'
-            if(-not (Test-Path -LiteralPath $paths.Plugin)){$result.Message='美化被咖啡伴侣停用，已核对备份。点击「应用当前角色」恢复原有选择。'}
+            if(Test-ZHDetachedRuntime $paths $manifest){$result.Message='咖啡伴侣卸载后，原加载器已移除。点击“应用当前角色”可补齐运行库并恢复外观。'}
+            elseif(-not (Test-Path -LiteralPath $paths.Plugin)){$result.Message='美化被咖啡伴侣停用，已核对备份。点击「应用当前角色」恢复原有选择。'}
         }
     }catch{$result.Message=$_.Exception.Message;$result.CanApply=$false}
     $result.Characters=@(foreach($definition in $catalog.Characters){

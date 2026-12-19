@@ -1,0 +1,491 @@
+{
+  "SchemaVersion": 1,
+  "Passed": true,
+  "Scope": "Read-only PlayerAvatarPanel serialized references in level2/level3 and both referenced sprite layouts/raw texture bytes. No scene or game launch.",
+  "SourceBuildId": "27412509",
+  "ComparisonSnapshotBuild": "26844506",
+  "ComparisonSnapshotBasis": "Private prior probe fixture independently verified against the full published build26844506 compatibility baseline before this audit.",
+  "ScriptDefinitionUnchanged": true,
+  "PreviousComponentCount": 5,
+  "CurrentComponents": [
+    {
+      "Scene": "level2",
+      "PathId": 34263,
+      "GameObjectName": "Avatar (2)",
+      "SerializedLength": 80,
+      "Sprites": [
+        {
+          "Field": "_normal",
+          "File": "sharedassets2.assets",
+          "PathId": 1038,
+          "SpriteName": "normal",
+          "Rect": {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 1060.0,
+            "height": 1700.0
+          },
+          "Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "PixelsPerUnit": 100.0,
+          "Offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "TextureRect": {
+            "x": 124.0146713256836,
+            "y": 0.0,
+            "width": 723.9092407226562,
+            "height": 1279.923828125
+          },
+          "TextureRectOffset": {
+            "x": 124.0146713256836,
+            "y": 0.0
+          },
+          "TextureSize": [
+            1060,
+            1700
+          ],
+          "AlphaBoundsGT16": [
+            193,
+            427,
+            845,
+            1700
+          ],
+          "RGBA_SHA256": "F49ED022E53F08D5DDBBF462767F424262DF0F205C451EA39A1605581DD44CC9"
+        },
+        {
+          "Field": "_normal2",
+          "File": "sharedassets2.assets",
+          "PathId": 888,
+          "SpriteName": "normal",
+          "Rect": {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 1060.0,
+            "height": 1700.0
+          },
+          "Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "PixelsPerUnit": 100.0,
+          "Offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "TextureRect": {
+            "x": 124.0146713256836,
+            "y": 0.0,
+            "width": 723.9092407226562,
+            "height": 1279.923828125
+          },
+          "TextureRectOffset": {
+            "x": 124.0146713256836,
+            "y": 0.0
+          },
+          "TextureSize": [
+            1060,
+            1700
+          ],
+          "AlphaBoundsGT16": [
+            190,
+            427,
+            845,
+            1700
+          ],
+          "RGBA_SHA256": "7565637433EFE1295227D1D1435E79352F233FC7CAD41036A7098FFAA3FBE41E"
+        }
+      ],
+      "LayoutAndPixelsMatchPriorVerifiedSnapshot": true
+    },
+    {
+      "Scene": "level2",
+      "PathId": 34477,
+      "GameObjectName": "Avatar (1)",
+      "SerializedLength": 80,
+      "Sprites": [
+        {
+          "Field": "_normal",
+          "File": "sharedassets2.assets",
+          "PathId": 1038,
+          "SpriteName": "normal",
+          "Rect": {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 1060.0,
+            "height": 1700.0
+          },
+          "Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "PixelsPerUnit": 100.0,
+          "Offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "TextureRect": {
+            "x": 124.0146713256836,
+            "y": 0.0,
+            "width": 723.9092407226562,
+            "height": 1279.923828125
+          },
+          "TextureRectOffset": {
+            "x": 124.0146713256836,
+            "y": 0.0
+          },
+          "TextureSize": [
+            1060,
+            1700
+          ],
+          "AlphaBoundsGT16": [
+            193,
+            427,
+            845,
+            1700
+          ],
+          "RGBA_SHA256": "F49ED022E53F08D5DDBBF462767F424262DF0F205C451EA39A1605581DD44CC9"
+        },
+        {
+          "Field": "_normal2",
+          "File": "sharedassets2.assets",
+          "PathId": 888,
+          "SpriteName": "normal",
+          "Rect": {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 1060.0,
+            "height": 1700.0
+          },
+          "Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "PixelsPerUnit": 100.0,
+          "Offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "TextureRect": {
+            "x": 124.0146713256836,
+            "y": 0.0,
+            "width": 723.9092407226562,
+            "height": 1279.923828125
+          },
+          "TextureRectOffset": {
+            "x": 124.0146713256836,
+            "y": 0.0
+          },
+          "TextureSize": [
+            1060,
+            1700
+          ],
+          "AlphaBoundsGT16": [
+            190,
+            427,
+            845,
+            1700
+          ],
+          "RGBA_SHA256": "7565637433EFE1295227D1D1435E79352F233FC7CAD41036A7098FFAA3FBE41E"
+        }
+      ],
+      "LayoutAndPixelsMatchPriorVerifiedSnapshot": true
+    },
+    {
+      "Scene": "level3",
+      "PathId": 8767,
+      "GameObjectName": "Avatar",
+      "SerializedLength": 80,
+      "Sprites": [
+        {
+          "Field": "_normal",
+          "File": "sharedassets2.assets",
+          "PathId": 1038,
+          "SpriteName": "normal",
+          "Rect": {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 1060.0,
+            "height": 1700.0
+          },
+          "Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "PixelsPerUnit": 100.0,
+          "Offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "TextureRect": {
+            "x": 124.0146713256836,
+            "y": 0.0,
+            "width": 723.9092407226562,
+            "height": 1279.923828125
+          },
+          "TextureRectOffset": {
+            "x": 124.0146713256836,
+            "y": 0.0
+          },
+          "TextureSize": [
+            1060,
+            1700
+          ],
+          "AlphaBoundsGT16": [
+            193,
+            427,
+            845,
+            1700
+          ],
+          "RGBA_SHA256": "F49ED022E53F08D5DDBBF462767F424262DF0F205C451EA39A1605581DD44CC9"
+        },
+        {
+          "Field": "_normal2",
+          "File": "sharedassets2.assets",
+          "PathId": 888,
+          "SpriteName": "normal",
+          "Rect": {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 1060.0,
+            "height": 1700.0
+          },
+          "Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "PixelsPerUnit": 100.0,
+          "Offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "TextureRect": {
+            "x": 124.0146713256836,
+            "y": 0.0,
+            "width": 723.9092407226562,
+            "height": 1279.923828125
+          },
+          "TextureRectOffset": {
+            "x": 124.0146713256836,
+            "y": 0.0
+          },
+          "TextureSize": [
+            1060,
+            1700
+          ],
+          "AlphaBoundsGT16": [
+            190,
+            427,
+            845,
+            1700
+          ],
+          "RGBA_SHA256": "7565637433EFE1295227D1D1435E79352F233FC7CAD41036A7098FFAA3FBE41E"
+        }
+      ],
+      "LayoutAndPixelsMatchPriorVerifiedSnapshot": true
+    },
+    {
+      "Scene": "level3",
+      "PathId": 12906,
+      "GameObjectName": "Avatar (2)",
+      "SerializedLength": 80,
+      "Sprites": [
+        {
+          "Field": "_normal",
+          "File": "sharedassets2.assets",
+          "PathId": 1038,
+          "SpriteName": "normal",
+          "Rect": {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 1060.0,
+            "height": 1700.0
+          },
+          "Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "PixelsPerUnit": 100.0,
+          "Offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "TextureRect": {
+            "x": 124.0146713256836,
+            "y": 0.0,
+            "width": 723.9092407226562,
+            "height": 1279.923828125
+          },
+          "TextureRectOffset": {
+            "x": 124.0146713256836,
+            "y": 0.0
+          },
+          "TextureSize": [
+            1060,
+            1700
+          ],
+          "AlphaBoundsGT16": [
+            193,
+            427,
+            845,
+            1700
+          ],
+          "RGBA_SHA256": "F49ED022E53F08D5DDBBF462767F424262DF0F205C451EA39A1605581DD44CC9"
+        },
+        {
+          "Field": "_normal2",
+          "File": "sharedassets2.assets",
+          "PathId": 888,
+          "SpriteName": "normal",
+          "Rect": {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 1060.0,
+            "height": 1700.0
+          },
+          "Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "PixelsPerUnit": 100.0,
+          "Offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "TextureRect": {
+            "x": 124.0146713256836,
+            "y": 0.0,
+            "width": 723.9092407226562,
+            "height": 1279.923828125
+          },
+          "TextureRectOffset": {
+            "x": 124.0146713256836,
+            "y": 0.0
+          },
+          "TextureSize": [
+            1060,
+            1700
+          ],
+          "AlphaBoundsGT16": [
+            190,
+            427,
+            845,
+            1700
+          ],
+          "RGBA_SHA256": "7565637433EFE1295227D1D1435E79352F233FC7CAD41036A7098FFAA3FBE41E"
+        }
+      ],
+      "LayoutAndPixelsMatchPriorVerifiedSnapshot": true
+    },
+    {
+      "Scene": "level3",
+      "PathId": 12983,
+      "GameObjectName": "Avatar (1)",
+      "SerializedLength": 80,
+      "Sprites": [
+        {
+          "Field": "_normal",
+          "File": "sharedassets2.assets",
+          "PathId": 1038,
+          "SpriteName": "normal",
+          "Rect": {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 1060.0,
+            "height": 1700.0
+          },
+          "Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "PixelsPerUnit": 100.0,
+          "Offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "TextureRect": {
+            "x": 124.0146713256836,
+            "y": 0.0,
+            "width": 723.9092407226562,
+            "height": 1279.923828125
+          },
+          "TextureRectOffset": {
+            "x": 124.0146713256836,
+            "y": 0.0
+          },
+          "TextureSize": [
+            1060,
+            1700
+          ],
+          "AlphaBoundsGT16": [
+            193,
+            427,
+            845,
+            1700
+          ],
+          "RGBA_SHA256": "F49ED022E53F08D5DDBBF462767F424262DF0F205C451EA39A1605581DD44CC9"
+        },
+        {
+          "Field": "_normal2",
+          "File": "sharedassets2.assets",
+          "PathId": 888,
+          "SpriteName": "normal",
+          "Rect": {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 1060.0,
+            "height": 1700.0
+          },
+          "Pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "PixelsPerUnit": 100.0,
+          "Offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "TextureRect": {
+            "x": 124.0146713256836,
+            "y": 0.0,
+            "width": 723.9092407226562,
+            "height": 1279.923828125
+          },
+          "TextureRectOffset": {
+            "x": 124.0146713256836,
+            "y": 0.0
+          },
+          "TextureSize": [
+            1060,
+            1700
+          ],
+          "AlphaBoundsGT16": [
+            190,
+            427,
+            845,
+            1700
+          ],
+          "RGBA_SHA256": "7565637433EFE1295227D1D1435E79352F233FC7CAD41036A7098FFAA3FBE41E"
+        }
+      ],
+      "LayoutAndPixelsMatchPriorVerifiedSnapshot": true
+    }
+  ],
+  "CurrentInputSHA256": {
+    "globalgamemanagers.assets": "F83AE625F31C721EA12AECCF06845DC344E802447A2C06AB048F41EAA73A84FB",
+    "sharedassets2.assets": "42C9AAC9AAA54EBC0194B179F510B542719768ADEB204C5A0D6D287478F7C479",
+    "sharedassets2.assets.resS": "94F7C54C765B2D541083DC84CE5E9422EA17BA05A34C74DD62007FF0EB592A34",
+    "level2": "BF1EFFD7C297BAB4F754864C92B42B7872E57FC26AC4FCF47D6B5C54070ADA6E",
+    "level3": "39B24E39F806417C4B64EEE5F489F6B056413B53C4C9653F5BC706279F887E8B"
+  },
+  "InputFilesUnchangedDuringInspection": true,
+  "OriginalGameModified": false,
+  "ActualGameRun": false,
+  "Limitations": [
+    "Sprite references/layout/raw textures only; other UI behavior is outside this audit.",
+    "The comparison snapshot is build26844506 and all 395 fixed files were independently verified against its published baseline."
+  ]
+}
